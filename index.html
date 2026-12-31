@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Quanthreum is a quantum-resistant Layer 1 network with decentralized mesh ordering, self-healing nodes, Cold Safe Vaults, and Quanthreum Studio." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <title>Quanthreum · Post-Quantum Layer 1 Architecture</title>
+  <link rel="canonical" href="https://quanthreum.com/" />
+  <link rel="alternate" type="text/markdown" href="/index.md" />
+  <meta property="og:site_name" content="Quanthreum" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Quanthreum · Post-Quantum Layer 1 Architecture" />
+  <meta property="og:description" content="Quanthreum is a quantum-resistant Layer 1 network with decentralized mesh ordering, self-healing nodes, Cold Safe Vaults, and Quanthreum Studio." />
+  <meta property="og:url" content="https://quanthreum.com/" />
+  <meta property="og:image" content="https://quanthreum.com/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Quanthreum Post-Quantum Layer 1 Architecture" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Quanthreum · Post-Quantum Layer 1 Architecture" />
+  <meta name="twitter:description" content="Quanthreum is a quantum-resistant Layer 1 network with decentralized mesh ordering, self-healing nodes, Cold Safe Vaults, and Quanthreum Studio." />
+  <meta name="twitter:image" content="https://quanthreum.com/og-card.png" />
+  <link rel="icon" href="./favicon.png" type="image/png" />
+  <link rel="stylesheet" href="./tokens.css?v=9" />
+  <link rel="stylesheet" href="./base.css" />
+  <link rel="stylesheet" href="./styles.css?v=9" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://quanthreum.com/#organization",
+        "name": "Quanthreum",
+        "url": "https://quanthreum.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://quanthreum.com/logo.png",
+          "width": 256,
+          "height": 256
+        },
+        "email": "support@quanthreum.com",
+        "sameAs": [
+          "https://github.com/quanthreum/Website",
+          "https://x.com/quanthreum",
+          "https://t.me/quanthreum"
+        ],
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "contactType": "customer support",
+            "email": "support@quanthreum.com",
+            "url": "https://quanthreum.com/contact",
+            "availableLanguage": "English"
+          }
+        ],
+        "knowsAbout": [
+          "Post-Quantum Cryptography",
+          "Quantum-Safe Hash Signing",
+          "Decentralized Peer Mesh Ordering",
+          "Append-Only Indexed Blockchain Ledger",
+          "Self-Healing Validator Nodes",
+          "Cold Safe Vault Custody"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://quanthreum.com/#website",
+        "name": "Quanthreum",
+        "url": "https://quanthreum.com/",
+        "publisher": {
+          "@id": "https://quanthreum.com/#organization"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://quanthreum.com/#webpage",
+        "url": "https://quanthreum.com/",
+        "name": "Quanthreum · Post-Quantum Layer 1 Architecture",
+        "description": "Quanthreum is a quantum-resistant Layer 1 network with decentralized mesh ordering, self-healing nodes, Cold Safe Vaults, and Quanthreum Studio.",
+        "isPartOf": {
+          "@id": "https://quanthreum.com/#website"
+        },
+        "about": {
+          "@id": "https://quanthreum.com/#organization"
+        },
+        "datePublished": "2026-12-02",
+        "dateModified": "2026-12-18"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://quanthreum.com/#studio",
+        "name": "Quanthreum Studio",
+        "operatingSystem": "Windows, macOS, Linux",
+        "applicationCategory": "DeveloperApplication",
+        "url": "https://quanthreum.com/start",
+        "publisher": {
+          "@id": "https://quanthreum.com/#organization"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://quanthreum.com/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Overview",
+            "item": "https://quanthreum.com/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script defer src="./pages.js?v=9"></script>
+  <script defer src="./vendor/three.min.js"></script>
+  <script defer src="./vendor/logo-tex.js?v=2"></script>
+  <script defer src="./scene3d.js?v=9"></script>
+</head>
+<body data-page="overview" data-overview="1" data-base-station="0">
+  <a class="visually-hidden skip-link" href="#sec-core">Skip to protocol stations</a>
+
+  <div class="webgl-stage">
+    <canvas
+      id="qth-webgl-canvas"
+      aria-label="Interactive 3D Quanthreum ecosystem. Drag to orbit, scroll to glide through stations, click 3D assemblies to inspect."
+    ></canvas>
+    <div class="webgl-vignette" aria-hidden="true"></div>
+    <div class="webgl-callout" id="qth-3d-callout" hidden></div>
+    <div class="webgl-fallback" id="qth-webgl-fallback" hidden>
+      <p>WebGL 3D context is unavailable on this browser. Interactive controls remain active offline.</p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="/">
+        <span class="brand-emblem">
+          <img class="brand-logo" src="./logo.png" alt="Quanthreum emblem" width="54" height="54" />
+        </span>
+        <span class="brand-copy">
+          <span class="brand-wordmark">Quanthreum</span>
+          <span class="brand-sub">Post-Quantum Protocol</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Quanthreum pages">
+        <a class="nav-link is-active" href="/" aria-current="page">Overview</a>
+        <a class="nav-link" href="/start">Get Started</a>
+        <a class="nav-link" href="/compare">Compare</a>
+        <a class="nav-link" href="/future-whitepaper">Roadmap</a>
+        <a class="nav-link" href="/whitepaper">Whitepaper</a>
+        <a class="nav-link" href="/contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-sm mobile-menu-btn" id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer">Pages</button>
+        <button class="btn btn-sm" id="orbit-mode-btn" type="button" aria-pressed="false" title="Toggle Free Orbit camera lock">Orbit</button>
+        <button class="btn btn-sm" id="pause-motion-btn" type="button" aria-pressed="false" title="Pause or resume idle 3D motion">Pause</button>
+        <button class="btn btn-sm" id="theme-toggle-btn" type="button" aria-pressed="false" title="Switch Basalt Dark and Travertine Light palettes">Light</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile page navigation" hidden>
+    <a class="drawer-link is-active" href="/" aria-current="page">Overview</a>
+    <a class="drawer-link" href="/start">Get Started</a>
+    <a class="drawer-link" href="/compare">Compare</a>
+    <a class="drawer-link" href="/future-whitepaper">Roadmap</a>
+    <a class="drawer-link" href="/whitepaper">Whitepaper</a>
+    <a class="drawer-link" href="/contact">Contact</a>
+  </nav>
+
+  <div class="scroll-spine" aria-hidden="true">
+    <div class="scroll-spine-bar" id="scroll-spine-bar"></div>
+  </div>
+
+  <nav class="chapter-rail" aria-label="3D spatial chapter quick jump">
+    <a class="rail-dot is-active" href="#sec-core" data-nav-chapter="0" aria-label="Station 1 Decentralized Core">01</a>
+    <a class="rail-dot" href="#sec-shor" data-nav-chapter="1" aria-label="Station 2 Quantum Threat Simulator">02</a>
+    <a class="rail-dot" href="#sec-winternitz" data-nav-chapter="2" aria-label="Station 3 Quantum-Safe Hash Signer">03</a>
+    <a class="rail-dot" href="#sec-layers" data-nav-chapter="3" aria-label="Station 4 Network Mesh and Staking">04</a>
+    <a class="rail-dot" href="#sec-genesis" data-nav-chapter="4" aria-label="Station 5 Roadmap Emblem and Genesis">05</a>
+  </nav>
+
+  <main class="spatial-story">
+    <section class="chapter chapter--hero chapter--left" id="sec-core" data-chapter="0">
+      <article class="glass-panel">
+        <h1 class="panel-title panel-title--hero">Enterprise quantum-resistant settlement.</h1>
+        <p class="panel-lead">
+          Parallel mesh ordering, self-healing nodes, and offline Cold Safe Vault custody.
+        </p>
+
+        <div class="glass-metrics">
+          <div class="glass-stat">
+            <span class="glass-stat-value num">#0</span>
+            <span class="glass-stat-label">Genesis Height</span>
+          </div>
+          <div class="glass-stat">
+            <span class="glass-stat-value num">10,000,000</span>
+            <span class="glass-stat-label">Genesis Tranche</span>
+          </div>
+          <div class="glass-stat">
+            <span class="glass-stat-value num">0.00001000</span>
+            <span class="glass-stat-label">Protocol Base Fee</span>
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <a class="btn btn-primary" href="#sec-shor" id="hero-simulate-btn">Fly to Threat Test</a>
+          <button class="btn" type="button" id="hero-pulse-btn">Pulse Shield Rings</button>
+          <a class="btn" href="/start">Get Started</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="chapter chapter--right" id="sec-shor" data-chapter="1">
+      <article class="glass-panel">
+        <span class="panel-label">Station 02 · Quantum Threat Simulator</span>
+        <h2 class="panel-title">Classical curves shatter. Hash shields hold.</h2>
+        <p class="panel-body">
+          Adjust logical qubits below. Classical public keys shatter while Quanthreum’s symmetric hash shield holds.
+        </p>
+
+        <div class="control-group">
+          <div class="control-header">
+            <label class="control-label" for="shor-qubits">Simulated Logical Qubits</label>
+            <span class="control-value num" id="shor-qubits-val">2,048 Qubits</span>
+          </div>
+          <input class="glass-range" id="shor-qubits" type="range" min="50" max="4096" step="50" value="2048" />
+        </div>
+
+        <div class="status-pair" role="status" aria-live="polite">
+          <div class="status-box status-box--threat" id="legacy-status-box">
+            <div class="status-box-top">
+              <span class="status-name">Legacy Elliptic Curves</span>
+              <span class="status-badge status-badge--threat num" id="legacy-status-badge">Vulnerable</span>
+            </div>
+            <p class="status-desc">
+              <span class="mono-strong num" id="legacy-sec-pct">12% secure</span> · Crack time: <span class="num" id="legacy-crack-time">~18.4 minutes</span>
+            </p>
+            <p class="status-desc" id="legacy-status-desc">Quantum period-finding breaks classical discrete keys rapidly.</p>
+          </div>
+          <div class="status-box status-box--safe" id="qth-status-box">
+            <div class="status-box-top">
+              <span class="status-name">Quanthreum Shield</span>
+              <span class="status-badge num" id="qth-status-badge">Quantum-Safe</span>
+            </div>
+            <p class="status-desc"><span class="num">256</span>-bit symmetric resilience holds across every parallel hash chain.</p>
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <button class="btn btn-primary" type="button" id="fire-burst-btn">Run Quantum Simulation</button>
+          <a class="btn" href="/compare">Compare Networks</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="chapter chapter--left" id="sec-winternitz" data-chapter="2">
+      <article class="glass-panel glass-panel--wide">
+        <span class="panel-label">Station 03 · Quantum-Safe Signature Engine</span>
+        <h2 class="panel-title">Hash proofs verified in under 1 ms.</h2>
+        <p class="panel-body">
+          Enter a payload or click any extruded 3D monolith pillar to inspect its symmetric digest and checksum.
+        </p>
+
+        <div class="control-group">
+          <label class="control-label" for="wot-input">Transaction Payload</label>
+          <div class="glass-input-row">
+            <input class="glass-input" id="wot-input" type="text" value="Transfer 50.00 Quanthreum to Cold Vault… [Verified]" maxlength="96" />
+            <button class="btn btn-primary" type="button" id="wot-compute-btn">Compute Hash Proof</button>
+            <button class="btn" type="button" id="wot-animate-btn">Animate Proof</button>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-sm" type="button" data-wot-preset="Transfer 50.00 Quanthreum to Cold Vault… [Verified]">Transfer</button>
+            <button class="btn btn-sm" type="button" data-wot-preset="COLD_VAULT_AUTOMATED_SETTLEMENT_SWEEP">Cold Sweep</button>
+            <button class="btn btn-sm" type="button" data-wot-preset="VALIDATOR_BOND_10000_QUANTHREUM">10k Stake</button>
+          </div>
+        </div>
+
+        <div class="mono-readout" id="wot-readout" role="status" aria-live="polite">
+          <div><span class="mono-strong">Digest:</span> <span class="num" id="wot-digest-hex">0x4fe0b6…</span></div>
+          <div><span class="mono-strong">Checksum:</span> <span class="num" id="wot-checksum-hex">Integrity Seal · Parallel Hash Proof</span></div>
+          <div><span class="mono-strong">Selected Pillar:</span> <span class="num" id="wot-selected-pillar">Segment #01 · Active</span></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="chapter chapter--right" id="sec-layers" data-chapter="3">
+      <article class="glass-panel glass-panel--wide">
+        <span class="panel-label">Station 04 · Network Mesh &amp; Validator Yield</span>
+        <h2 class="panel-title">Inspect execution tiers. Model yield.</h2>
+        <p class="panel-body">
+          Each <span class="num">10,000</span> Quanthreum bond earns <span class="num">+0.004514</span> per block up to <span class="num">130.00</span> daily with automated sweeps.
+        </p>
+
+        <div class="control-group">
+          <div class="control-header">
+            <label class="control-label" for="layer-explode">Layer Separation</label>
+            <span class="control-value num" id="layer-explode-val">40%</span>
+          </div>
+          <input class="glass-range" id="layer-explode" type="range" min="0" max="100" step="1" value="40" />
+
+          <div class="control-header">
+            <label class="control-label" for="validatorNodesSlider">Active Validator Nodes</label>
+            <span class="control-value num" id="nodesCountLabel">1 Node</span>
+          </div>
+          <input class="glass-range" id="validatorNodesSlider" type="range" min="1" max="10" step="1" value="1" />
+        </div>
+
+        <div class="glass-metrics">
+          <div class="glass-stat">
+            <span class="glass-stat-value num" id="calcStakedGrant">10,000 Quanthreum</span>
+            <span class="glass-stat-label">Bonded Stake</span>
+          </div>
+          <div class="glass-stat">
+            <span class="glass-stat-value num" id="calcPerBlock">+0.004514</span>
+            <span class="glass-stat-label">Per 3s Cadence</span>
+          </div>
+          <div class="glass-stat">
+            <span class="glass-stat-value num" id="calcDailyYield">Up to 130.00 / day</span>
+            <span class="glass-stat-label">Daily Ceiling</span>
+          </div>
+        </div>
+
+        <div class="layer-list" role="group" aria-label="Isolate 3D network tier">
+          <button class="layer-item" type="button" data-layer="all" aria-pressed="true">
+            <span class="layer-title">All network tiers</span>
+            <span class="layer-tps num">Full Mesh</span>
+          </button>
+          <button class="layer-item" type="button" data-layer="l1" aria-pressed="false">
+            <span class="layer-title">Layer 1 Decentralized Mesh</span>
+            <span class="layer-tps num">~1,000 TPS</span>
+          </button>
+          <button class="layer-item" type="button" data-layer="l2" aria-pressed="false">
+            <span class="layer-title">Layer 2 Execution Tier</span>
+            <span class="layer-tps num">20,000+ TPS</span>
+          </button>
+          <button class="layer-item" type="button" data-layer="l3" aria-pressed="false">
+            <span class="layer-title">Layer 3 App-Shards</span>
+            <span class="layer-tps num">100,000+ TPS</span>
+          </button>
+        </div>
+
+        <div class="vault-bridge">
+          <span>Append-Only Indexed Ledger · Self-Healing Peer Sync &amp; Dedicated Explorer</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="chapter chapter--closing chapter--left" id="sec-genesis" data-chapter="4">
+      <article class="glass-panel">
+        <div class="roadmap-crest">
+          <div class="crest-orbit">
+            <div class="crest-ring" aria-hidden="true"></div>
+            <img class="crest-emblem" src="./logo.png" alt="Animated Official Quanthreum Shield Logo" width="44" height="44" />
+          </div>
+          <div>
+            <span class="panel-label" id="cd-stage-label">Station 05 · Mainnet Validator Onboarding</span>
+            <h2 class="panel-title" id="cd-stage-title" data-pre-title="Mainnet Onboarding: Dec 20, 2026" data-mid-title="Validator Onboarding Live · Genesis Block: Jan 2, 2027">Mainnet Onboarding: Dec 20, 2026</h2>
+          </div>
+        </div>
+
+        <div class="roadmap-phases" role="group" aria-label="Interactive roadmap milestones synced to 3D beacons">
+          <div class="roadmap-phase-row is-active">
+            <div>
+              <div class="roadmap-phase-head"><span>Phase 1: Onboarding &amp; Genesis</span> <span class="roadmap-phase-q num">Dec 20 · Jan 2</span></div>
+              <span class="roadmap-phase-copy" id="cd-stage-body" data-pre-body="Validator onboarding opens Dec 20, 2026; Genesis Block creates Jan 2, 2027." data-mid-body="Mainnet validator onboarding is open now inside Quanthreum Studio ahead of Jan 2, 2027 Genesis Block creation.">Validator onboarding opens Dec 20, 2026; Genesis Block creates Jan 2, 2027.</span>
+            </div>
+            <button class="btn btn-sm" type="button" data-roadmap-phase="0" aria-pressed="true">Focus</button>
+          </div>
+          <div class="roadmap-phase-row">
+            <div>
+              <div class="roadmap-phase-head"><span>Phase 2: Execution Rollups</span> <span class="roadmap-phase-q num">Q1-Q2 2028</span></div>
+              <span class="roadmap-phase-copy">20,000+ TPS compact proof batching &amp; Quantum Exchange.</span>
+            </div>
+            <button class="btn btn-sm" type="button" data-roadmap-phase="1" aria-pressed="false">Focus</button>
+          </div>
+          <div class="roadmap-phase-row">
+            <div>
+              <div class="roadmap-phase-head"><span>Phase 3: App-Shards</span> <span class="roadmap-phase-q num">Q4 2028</span></div>
+              <span class="roadmap-phase-copy">100,000+ TPS parallel execution shards (&lt;10 ms).</span>
+            </div>
+            <button class="btn btn-sm" type="button" data-roadmap-phase="2" aria-pressed="false">Focus</button>
+          </div>
+          <div class="roadmap-phase-row">
+            <div>
+              <div class="roadmap-phase-head"><span>Phase 4: Quantum Bridges</span> <span class="roadmap-phase-q num">2029</span></div>
+              <span class="roadmap-phase-copy">Encrypted peer relays &amp; safe-harbor custody bridges.</span>
+            </div>
+            <button class="btn btn-sm" type="button" data-roadmap-phase="3" aria-pressed="false">Focus</button>
+          </div>
+          <div class="roadmap-phase-row">
+            <div>
+              <div class="roadmap-phase-head"><span>Phase 5: Horizon Governance</span> <span class="roadmap-phase-q num">2029+</span></div>
+              <span class="roadmap-phase-copy">Autonomous community governance through 2030 readiness.</span>
+            </div>
+            <button class="btn btn-sm" type="button" data-roadmap-phase="4" aria-pressed="false">Focus</button>
+          </div>
+        </div>
+
+        <div class="countdown-grid" id="cd-timer-grid" role="timer" aria-label="Mainnet validator onboarding countdown">
+          <div class="countdown-cell">
+            <span class="countdown-num num" id="cd-days">00</span>
+            <span class="countdown-unit">Days</span>
+          </div>
+          <div class="countdown-cell">
+            <span class="countdown-num num" id="cd-hours">00</span>
+            <span class="countdown-unit">Hours</span>
+          </div>
+          <div class="countdown-cell">
+            <span class="countdown-num num" id="cd-mins">00</span>
+            <span class="countdown-unit">Minutes</span>
+          </div>
+          <div class="countdown-cell">
+            <span class="countdown-num num" id="cd-secs">00</span>
+            <span class="countdown-unit">Seconds</span>
+          </div>
+        </div>
+
+        <div class="portal-links" aria-label="Adapted Quanthreum portal sections">
+          <a class="portal-tile" href="/start">
+            <span class="portal-tile-title">Get Started</span>
+            <span class="portal-tile-sub">Quanthreum Studio Guide</span>
+          </a>
+          <a class="portal-tile" href="/future-whitepaper">
+            <span class="portal-tile-title">Roadmap</span>
+            <span class="portal-tile-sub">Phases &amp; 2030 Horizon</span>
+          </a>
+          <a class="portal-tile" href="/whitepaper">
+            <span class="portal-tile-title">Whitepaper</span>
+            <span class="portal-tile-sub">Protocol Architecture</span>
+          </a>
+        </div>
+
+        <div class="btn-group">
+          <a class="btn btn-primary" href="#sec-core" id="back-to-top-btn">Fly Back to Core</a>
+          <button class="btn" type="button" id="toggle-tour-btn-end">Switch Orbit Mode</button>
+        </div>
+
+        <p class="colophon-note">
+          Support: <a class="text-accent" href="mailto:support@quanthreum.com">support@quanthreum.com</a>,
+          <a class="text-accent" href="https://github.com/quanthreum/Website" target="_blank" rel="noopener noreferrer">GitHub</a>,
+          <a class="text-accent" href="https://x.com/quanthreum" target="_blank" rel="noopener noreferrer">X</a>,
+          <a class="text-accent" href="https://t.me/quanthreum" target="_blank" rel="noopener noreferrer">Telegram</a>.<br />
+          Legal: <a class="text-accent" href="/privacy">Privacy</a>,
+          <a class="text-accent" href="/terms">Terms</a>.
+        </p>
+      </article>
+    </section>
+
+    <section class="aeo-shell" id="sec-reference" aria-label="Quanthreum Network Summary and FAQ">
+      <article class="aeo-card">
+        <div class="aeo-header">
+          <h2 class="panel-title">Protocol Summary</h2>
+        </div>
+
+        <div class="aeo-table-wrap">
+          <table class="aeo-table">
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Security</th>
+                <th>Performance</th>
+                <th>Target</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>L1 Peer Mesh</td>
+                <td>Quantum-Safe Hash</td>
+                <td>~1,000 TPS, 3s</td>
+                <td>Dec 20 / Jan 2</td>
+              </tr>
+              <tr>
+                <td>L2 Rollups</td>
+                <td>Compact Proof Batching</td>
+                <td>20,000+ TPS</td>
+                <td>Q1 to Q2 2028</td>
+              </tr>
+              <tr>
+                <td>L3 App-Shards</td>
+                <td>Isolated Hardware</td>
+                <td>100,000+ TPS</td>
+                <td>Q4 2028</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="aeo-qa-grid">
+          <div class="aeo-qa-item">
+            <h3>Quantum-safe?</h3>
+            <p>Pure symmetric 512-bit hash proofs block quantum period-finding attacks without fragile curve assumptions.</p>
+          </div>
+          <div class="aeo-qa-item">
+            <h3>Node stability and custody?</h3>
+            <p>Self-healing peer recovery, append-only ledger storage, Cold Safe Vault isolation, and up to 130 Quanthreum daily yield.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div class="toast-bar" id="qth-toast-bar" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

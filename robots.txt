@@ -1,0 +1,57 @@
+# Quanthreum Crawler & AI Search Access Policy
+
+User-agent: Googlebot
+Content-Signal: search=yes, ai-input=yes
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: Bingbot
+Content-Signal: search=yes, ai-input=yes
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: Applebot
+Content-Signal: search=yes, ai-input=yes
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Content-Signal: search=yes, ai-input=yes
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: ChatGPT-User
+Content-Signal: search=yes, ai-input=yes
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: Claude-SearchBot
+Content-Signal: search=yes, ai-input=yes
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: Claude-User
+Content-Signal: search=yes, ai-input=yes
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: PerplexityBot
+Content-Signal: search=yes, ai-input=yes
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: *
+Content-Signal: search=yes, ai-input=yes
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+Sitemap: https://quanthreum.com/sitemap.xml

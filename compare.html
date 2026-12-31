@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Compare Quanthreum against market quantum networks: decentralized peer mesh, parallel block ordering, self-healing nodes, and Cold Safe Vaults." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <title>Quanthreum vs Market Quantum Blockchains · Architecture</title>
+  <link rel="canonical" href="https://quanthreum.com/compare" />
+  <link rel="alternate" type="text/markdown" href="/compare.md" />
+  <meta property="og:site_name" content="Quanthreum" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Quanthreum vs Market Quantum Blockchains · Architecture" />
+  <meta property="og:description" content="Compare Quanthreum against market quantum networks: decentralized peer mesh, parallel block ordering, self-healing nodes, and Cold Safe Vaults." />
+  <meta property="og:url" content="https://quanthreum.com/compare" />
+  <meta property="og:image" content="https://quanthreum.com/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Quanthreum vs Market Post-Quantum Blockchains Comparison" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Quanthreum vs Market Quantum Blockchains · Architecture" />
+  <meta name="twitter:description" content="Compare Quanthreum against market quantum networks: decentralized peer mesh, parallel block ordering, self-healing nodes, and Cold Safe Vaults." />
+  <meta name="twitter:image" content="https://quanthreum.com/og-card.png" />
+  <link rel="icon" href="./favicon.png" type="image/png" />
+  <link rel="stylesheet" href="./tokens.css?v=9" />
+  <link rel="stylesheet" href="./base.css" />
+  <link rel="stylesheet" href="./styles.css?v=9" />
+  <script defer src="./pages.js?v=9"></script>
+  <script defer src="./vendor/three.min.js"></script>
+  <script defer src="./vendor/logo-tex.js?v=2"></script>
+  <script defer src="./scene3d.js?v=9"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://quanthreum.com/compare#webpage",
+        "url": "https://quanthreum.com/compare",
+        "name": "Quanthreum vs Market Quantum Blockchains · Architecture",
+        "description": "Compare Quanthreum against market quantum networks: decentralized peer mesh, parallel block ordering, self-healing nodes, and Cold Safe Vaults.",
+        "isPartOf": {
+          "@id": "https://quanthreum.com/#website"
+        },
+        "datePublished": "2026-12-14",
+        "dateModified": "2026-12-18"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Overview",
+            "item": "https://quanthreum.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Compare",
+            "item": "https://quanthreum.com/compare"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-page="compare" data-overview="1" data-base-station="0">
+  <a class="visually-hidden skip-link" href="#compare-matrix">Skip to protocol comparison</a>
+
+  <div class="webgl-stage">
+    <canvas id="qth-webgl-canvas" aria-label="Interactive 3D Quanthreum architecture comparison arena"></canvas>
+    <div class="webgl-vignette" aria-hidden="true"></div>
+    <div class="webgl-callout" id="qth-3d-callout" hidden></div>
+    <div class="webgl-fallback" id="qth-webgl-fallback" hidden>
+      <p>WebGL 3D context is unavailable on this browser.</p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="/">
+        <span class="brand-emblem">
+          <img class="brand-logo" src="./logo.png" alt="Quanthreum emblem" width="54" height="54" />
+        </span>
+        <span class="brand-copy">
+          <span class="brand-wordmark">Quanthreum</span>
+          <span class="brand-sub">Post-Quantum Protocol</span>
+        </span>
+      </a>
+      <nav class="header-nav" aria-label="Quanthreum pages">
+        <a class="nav-link" href="/">Overview</a>
+        <a class="nav-link" href="/start">Get Started</a>
+        <a class="nav-link is-active" href="/compare" aria-current="page">Compare</a>
+        <a class="nav-link" href="/future-whitepaper">Roadmap</a>
+        <a class="nav-link" href="/whitepaper">Whitepaper</a>
+        <a class="nav-link" href="/contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-sm mobile-menu-btn" id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer">Pages</button>
+        <button class="btn btn-sm" id="orbit-mode-btn" type="button" aria-pressed="false" title="Toggle Free Orbit camera lock">Orbit</button>
+        <button class="btn btn-sm" id="pause-motion-btn" type="button" aria-pressed="false" title="Pause idle 3D animation">Pause</button>
+        <button class="btn btn-sm" id="theme-toggle-btn" type="button" aria-pressed="false" title="Switch Basalt Dark and Travertine Light themes">Light</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile page navigation" hidden>
+    <a class="drawer-link" href="/">Overview</a>
+    <a class="drawer-link" href="/start">Get Started</a>
+    <a class="drawer-link is-active" href="/compare" aria-current="page">Compare</a>
+    <a class="drawer-link" href="/future-whitepaper">Roadmap</a>
+    <a class="drawer-link" href="/whitepaper">Whitepaper</a>
+    <a class="drawer-link" href="/contact">Contact</a>
+  </nav>
+
+  <div class="scroll-spine" aria-hidden="true">
+    <div class="scroll-spine-bar" id="scroll-spine-bar"></div>
+  </div>
+
+  <nav class="chapter-rail" aria-label="Comparison segment quick jump">
+    <a class="rail-dot is-active" href="#compare-matrix" data-nav-chapter="0" aria-label="Segment 1 Quanthreum vs Market Post-Quantum Chains">01</a>
+    <a class="rail-dot" href="#compare-tradeoffs" data-nav-chapter="1" aria-label="Segment 2 Architecture Tradeoffs">02</a>
+  </nav>
+
+  <main class="spatial-story">
+    <section class="chapter chapter--hero chapter--left" id="compare-matrix" data-chapter="0">
+      <article class="glass-panel glass-panel--compare">
+        <div class="roadmap-crest">
+          <div class="crest-orbit">
+            <div class="crest-ring" aria-hidden="true"></div>
+            <img class="crest-emblem" src="./logo.png" alt="Quanthreum Sovereign Shield" width="44" height="44" />
+          </div>
+          <div>
+            <h1 class="panel-title">Quanthreum vs Market Post-Quantum Chains.</h1>
+          </div>
+        </div>
+
+        <p class="panel-body">
+          Legacy quantum chains stall; Quanthreum advances on a decentralized peer mesh.
+        </p>
+
+        <div class="compare-duel-grid" aria-label="Protocol Comparison Tiles">
+          <div class="compare-tile-3d" data-tilt-3d>
+            <div class="compare-tile-head">
+              <h2 class="compare-tile-title">Core Security</h2>
+              <span class="compare-tile-badge">256-Bit Hash Resilience</span>
+            </div>
+            <div class="compare-tile-planes">
+              <div class="compare-plane compare-plane--legacy">
+                <span class="compare-plane-label">Market Chains Lack</span>
+                <p class="compare-plane-copy">Classical curve hybrids, structured lattice exposure, or manual key-index tracking.</p>
+              </div>
+              <div class="compare-plane compare-plane--advance">
+                <span class="compare-plane-label">Quanthreum Advance</span>
+                <p class="compare-plane-copy">Pure symmetric 512-bit hash trees with zero-fork cryptographic agility.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="compare-tile-3d" data-tilt-3d>
+            <div class="compare-tile-head">
+              <h2 class="compare-tile-title">Ledger &amp; Proof Scaling</h2>
+              <span class="compare-tile-badge">Append-Only O(1) Sync</span>
+            </div>
+            <div class="compare-tile-planes">
+              <div class="compare-plane compare-plane--legacy">
+                <span class="compare-plane-label">Market Chains Lack</span>
+                <p class="compare-plane-copy">Heavy signature bloat and synchronous state rewrites that stall long-running nodes.</p>
+              </div>
+              <div class="compare-plane compare-plane--advance">
+                <span class="compare-plane-label">Quanthreum Advance</span>
+                <p class="compare-plane-copy">Compact off-chain proof folding paired with an append-only indexed ledger.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="compare-tile-3d" data-tilt-3d>
+            <div class="compare-tile-head">
+              <h2 class="compare-tile-title">Decentralized Consensus</h2>
+              <span class="compare-tile-badge">3s Peer-Verified Mesh</span>
+            </div>
+            <div class="compare-tile-planes">
+              <div class="compare-plane compare-plane--legacy">
+                <span class="compare-plane-label">Market Chains Lack</span>
+                <p class="compare-plane-copy">Central coordinators, rigid single-leader bottlenecks, or slow mining latency.</p>
+              </div>
+              <div class="compare-plane compare-plane--advance">
+                <span class="compare-plane-label">Quanthreum Advance</span>
+                <p class="compare-plane-copy">Global peer gossip, parallel block ordering, and self-healing node catch-up.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="compare-tile-3d" data-tilt-3d>
+            <div class="compare-tile-head">
+              <h2 class="compare-tile-title">Transport &amp; Custody</h2>
+              <span class="compare-tile-badge">Cold Safe Vault</span>
+            </div>
+            <div class="compare-tile-planes">
+              <div class="compare-plane compare-plane--legacy">
+                <span class="compare-plane-label">Market Chains Lack</span>
+                <p class="compare-plane-copy">Unencrypted mempool traffic and browser web-wallet extension attack surfaces.</p>
+              </div>
+              <div class="compare-plane compare-plane--advance">
+                <span class="compare-plane-label">Quanthreum Advance</span>
+                <p class="compare-plane-copy">Encrypted peer mesh plus offline Cold Safe Vaults inside Quanthreum Studio.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="compare-tile-3d" data-tilt-3d>
+            <div class="compare-tile-head">
+              <h2 class="compare-tile-title">Monetary Supply</h2>
+              <span class="compare-tile-badge">100M Hard Cap</span>
+            </div>
+            <div class="compare-tile-planes">
+              <div class="compare-plane compare-plane--legacy">
+                <span class="compare-plane-label">Market Chains Lack</span>
+                <p class="compare-plane-copy">Uncapped PoW issuance or inflation lacking real base-fee supply burn.</p>
+              </div>
+              <div class="compare-plane compare-plane--advance">
+                <span class="compare-plane-label">Quanthreum Advance</span>
+                <p class="compare-plane-copy">100M Quanthreum hard cap, 100% base-fee burn, and automated vault sweeps.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <a class="btn btn-primary" href="#compare-tradeoffs">Architecture Tradeoffs</a>
+          <a class="btn" href="/whitepaper">Technical Whitepaper</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="chapter chapter--closing chapter--right" id="compare-tradeoffs" data-chapter="1">
+      <article class="glass-panel glass-panel--compare">
+        <span class="panel-label">Segment 02 · Architecture Tradeoffs</span>
+        <h2 class="panel-title">Market Chains vs Quanthreum.</h2>
+        <p class="panel-body">
+          Select any 3D tile to flip between the Quanthreum architecture advance and legacy market limitations.
+        </p>
+
+        <div class="tradeoff-3d-grid">
+          <div class="tradeoff-3d-scene" data-flip-3d data-tilt-3d>
+            <div class="tradeoff-3d-flipper">
+              <div class="tradeoff-face tradeoff-face--front">
+                <h3>Pure Hash vs Legacy Curves?</h3>
+                <p>Quanthreum anchors core verification in pure symmetric 512-bit hashes without single-point elliptic curve or brittle lattice assumptions.</p>
+                <button class="btn btn-sm tradeoff-flip-btn" type="button" aria-pressed="false">View Market Gap</button>
+              </div>
+              <div class="tradeoff-face tradeoff-face--back">
+                <h3>Legacy Market Exposure</h3>
+                <p>Many post-quantum chains still lean on classical hybrid signatures, vulnerable curve relays, or manual stateful key-index counters.</p>
+                <button class="btn btn-sm tradeoff-flip-btn" type="button" aria-pressed="true">Back to Advance</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tradeoff-3d-scene" data-flip-3d data-tilt-3d>
+            <div class="tradeoff-3d-flipper">
+              <div class="tradeoff-face tradeoff-face--front">
+                <h3>Parallel Mesh vs Node Drift?</h3>
+                <p>Quanthreum combines global peer gossip, append-only ledger persistence, and autonomous self-healing recovery across all network tiers.</p>
+                <button class="btn btn-sm tradeoff-flip-btn" type="button" aria-pressed="false">View Market Gap</button>
+              </div>
+              <div class="tradeoff-face tradeoff-face--back">
+                <h3>Legacy Witness Bloat</h3>
+                <p>Single-leader slot chains and bloated witness blocks suffer stall timeouts, dropped peers, and sluggish full-history synchronization.</p>
+                <button class="btn btn-sm tradeoff-flip-btn" type="button" aria-pressed="true">Back to Advance</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tradeoff-3d-scene" data-flip-3d data-tilt-3d>
+            <div class="tradeoff-3d-flipper">
+              <div class="tradeoff-face tradeoff-face--front">
+                <h3>Cold Safe Vault vs Web Wallets?</h3>
+                <p>Quanthreum Studio isolates Cold Safe Vault credentials with OS-backed disk encryption and communicates over an authenticated P2P mesh.</p>
+                <button class="btn btn-sm tradeoff-flip-btn" type="button" aria-pressed="false">View Market Gap</button>
+              </div>
+              <div class="tradeoff-face tradeoff-face--back">
+                <h3>Browser Extension Risk</h3>
+                <p>Public chains frequently store sensitive recovery phrases inside browser extensions and expose plaintext transactions to relays.</p>
+                <button class="btn btn-sm tradeoff-flip-btn" type="button" aria-pressed="true">Back to Advance</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <a class="btn btn-primary" href="/start">Run Quanthreum Studio</a>
+          <a class="btn" href="/whitepaper">Protocol Whitepaper</a>
+          <a class="btn" href="/contact">Contact</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div class="toast-bar" id="qth-toast-bar" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

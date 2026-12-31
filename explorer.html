@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Read-only live Quanthreum network explorer displaying block height, tip hash, recent blocks, validator registry, and Cold Safe depositor telemetry." />
+  <meta name="robots" content="index, follow" />
+  <title>Explorer · Quanthreum</title>
+  <link rel="canonical" href="https://explorer.quanthreum.com/" />
+  <link rel="alternate" type="text/markdown" href="/explorer.md" />
+  <meta property="og:site_name" content="Quanthreum" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Explorer · Quanthreum" />
+  <meta property="og:description" content="Read-only live Quanthreum network explorer displaying block height, tip hash, recent blocks, validator registry, and Cold Safe depositor telemetry." />
+  <meta property="og:url" content="https://explorer.quanthreum.com/" />
+  <link rel="icon" href="./favicon.png" type="image/png" />
+  <link rel="stylesheet" href="./tokens.css?v=9" />
+  <link rel="stylesheet" href="./base.css" />
+  <link rel="stylesheet" href="./styles.css?v=9" />
+</head>
+<body data-page="explorer" data-overview="0" data-voice="off">
+  <a class="visually-hidden skip-link" href="#explorer-content">Skip to explorer telemetry</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="https://quanthreum.com/">
+        <span class="brand-emblem">
+          <img class="brand-logo" src="./logo.png" alt="Quanthreum emblem" width="54" height="54" />
+        </span>
+        <span class="brand-copy">
+          <span class="brand-wordmark">Quanthreum</span>
+          <span class="brand-sub">Network Explorer</span>
+        </span>
+      </a>
+      <nav class="header-nav" aria-label="Quanthreum pages">
+        <a class="nav-link" href="https://quanthreum.com/">Overview</a>
+        <a class="nav-link" href="https://quanthreum.com/start">Get Started</a>
+        <a class="nav-link" href="https://quanthreum.com/compare">Compare</a>
+        <a class="nav-link" href="https://quanthreum.com/future-whitepaper">Roadmap</a>
+        <a class="nav-link" href="https://quanthreum.com/whitepaper">Whitepaper</a>
+        <a class="nav-link" href="https://quanthreum.com/contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="workspace-shell" id="explorer-content">
+    <section class="glass-panel glass-panel--sheet">
+      <h1 class="panel-title">Quanthreum Network Explorer</h1>
+      <p class="panel-body">Read-only live telemetry from the Quanthreum bootnode relay, refreshed every 15 seconds.</p>
+      <div class="btn-group">
+        <button class="btn btn-primary" type="button" id="explorer-refresh-btn">Refresh Telemetry</button>
+        <a class="btn" href="/api/bootnode" target="_blank" rel="noopener noreferrer">Raw JSON Feed</a>
+        <a class="btn" href="https://github.com/quanthreum/Website" target="_blank" rel="noopener noreferrer">GitHub Source</a>
+      </div>
+      <p class="colophon-note" id="explorer-status-note">Connecting to live relay…</p>
+    </section>
+
+    <div class="workspace-grid">
+      <article class="glass-panel glass-panel--wide">
+        <h2 class="panel-title">Chain Summary</h2>
+        <div class="aeo-table-wrap">
+          <table class="aeo-table">
+            <tbody>
+              <tr>
+                <th scope="row">Network</th>
+                <td id="exp-network">Loading…</td>
+              </tr>
+              <tr>
+                <th scope="row">Relay Status</th>
+                <td id="exp-status">Loading…</td>
+              </tr>
+              <tr>
+                <th scope="row">Reported Tip Height</th>
+                <td id="exp-height">Loading…</td>
+              </tr>
+              <tr>
+                <th scope="row">Tip Block Hash</th>
+                <td><code id="exp-tip-hash">Loading…</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Canonical State Root</th>
+                <td><code id="exp-state-root">Loading…</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Validators (Online / Registered)</th>
+                <td id="exp-validators-count">Loading…</td>
+              </tr>
+              <tr>
+                <th scope="row">Registered Cold Safe Depositors</th>
+                <td id="exp-depositors-count">Loading…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="glass-panel glass-panel--wide">
+        <h2 class="panel-title">Recent Blocks</h2>
+        <div class="aeo-table-wrap">
+          <table class="aeo-table">
+            <thead>
+              <tr>
+                <th scope="col">Height</th>
+                <th scope="col">Block Hash</th>
+                <th scope="col">Proposer</th>
+                <th scope="col">Scheme</th>
+                <th scope="col">Timestamp (UTC)</th>
+              </tr>
+            </thead>
+            <tbody id="exp-blocks-body">
+              <tr>
+                <td colspan="5">Loading recent blocks…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="glass-panel glass-panel--wide">
+        <h2 class="panel-title">Registered Validators</h2>
+        <div class="aeo-table-wrap">
+          <table class="aeo-table">
+            <thead>
+              <tr>
+                <th scope="col">Validator Address</th>
+                <th scope="col">Bond</th>
+                <th scope="col">Uptime</th>
+                <th scope="col">Status</th>
+                <th scope="col">Last Seen (UTC)</th>
+              </tr>
+            </thead>
+            <tbody id="exp-validators-body">
+              <tr>
+                <td colspan="5">Loading validator registry…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="glass-panel glass-panel--wide">
+        <h2 class="panel-title">Cold Safe Depositor Vaults</h2>
+        <div class="aeo-table-wrap">
+          <table class="aeo-table">
+            <thead>
+              <tr>
+                <th scope="col">Depositor Address</th>
+                <th scope="col">Role</th>
+                <th scope="col">Custody Model</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="exp-depositors-body">
+              <tr>
+                <td colspan="4">Loading depositor registry…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="colophon-note">
+          Support: <a class="text-accent" href="mailto:support@quanthreum.com">support@quanthreum.com</a>,
+          <a class="text-accent" href="https://github.com/quanthreum/Website" target="_blank" rel="noopener noreferrer">GitHub</a>.<br />
+          Legal: <a class="text-accent" href="https://quanthreum.com/privacy">Privacy</a>,
+          <a class="text-accent" href="https://quanthreum.com/terms">Terms</a>.
+        </p>
+      </article>
+    </div>
+  </main>
+
+  <script src="./explorer.js?v=1" defer></script>
+</body>
+</html>

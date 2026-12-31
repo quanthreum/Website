@@ -1,0 +1,181 @@
+{
+  "version": 2,
+  "framework": null,
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "admin.quanthreum.com"
+        }
+      ],
+      "destination": "/admin",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "explorer.quanthreum.com"
+        }
+      ],
+      "destination": "/explorer",
+      "permanent": false
+    },
+    {
+      "source": "/admin(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "quanthreum.com"
+        }
+      ],
+      "destination": "https://admin.quanthreum.com/admin",
+      "permanent": false
+    },
+    {
+      "source": "/admin(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.quanthreum.com"
+        }
+      ],
+      "destination": "https://admin.quanthreum.com/admin",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET, POST, OPTIONS"
+        },
+        {
+          "key": "Access-Control-Allow-Headers",
+          "value": "Content-Type, Authorization, x-vercel-protection-bypass"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store, no-transform"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/p2p",
+      "destination": "/api/bootnode"
+    },
+    {
+      "source": "/api/testnet",
+      "destination": "/api/bootnode"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "explorer.quanthreum.com"
+        }
+      ],
+      "destination": "/explorer"
+    },
+    {
+      "source": "/((?!api/|.*\\..*).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "explorer.quanthreum.com"
+        }
+      ],
+      "destination": "/explorer"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "admin.quanthreum.com"
+        }
+      ],
+      "destination": "/admin"
+    },
+    {
+      "source": "/((?!api/|.*\\..*).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "admin.quanthreum.com"
+        }
+      ],
+      "destination": "/admin"
+    },
+    {
+      "source": "/explorer",
+      "destination": "https://explorer.quanthreum.com"
+    },
+    {
+      "source": "/start",
+      "destination": "/start.html"
+    },
+    {
+      "source": "/wallet",
+      "destination": "/start.html"
+    },
+    {
+      "source": "/create-wallet",
+      "destination": "/start.html"
+    },
+    {
+      "source": "/staking",
+      "destination": "/start.html"
+    },
+    {
+      "source": "/future-whitepaper",
+      "destination": "/future-whitepaper.html"
+    }
+  ]
+}

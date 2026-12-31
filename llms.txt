@@ -1,0 +1,18 @@
+# Quanthreum
+> Quanthreum is a quantum-resistant decentralized Layer 1 network powered by parallel peer mesh ordering, autonomous self-healing nodes, and Cold Safe Vault custody, opening validator onboarding December 20, 2026 toward January 2, 2027 Genesis Block creation.
+
+Quanthreum eliminates vulnerable elliptic-curve cryptography (`secp256k1` and `Ed25519`) across wallets, transactions, and validator nodes using pure symmetric 512-bit hash primitives, encrypted peer-to-peer channels, compact proof folding, append-only indexed ledger persistence, and offline Cold Safe Vault custody via Quanthreum Studio. Official support operates at support@quanthreum.com alongside GitHub (https://github.com/quanthreum/Website), X (@quanthreum), and Telegram (https://t.me/quanthreum).
+
+## Core Documentation
+
+- [Overview & Post-Quantum Architecture](https://quanthreum.com/index.md): Layer 1 decentralized mesh summary, quantum threat simulation vs legacy curves, sub-millisecond hash verification, L1-L3 scaling tiers, and Genesis parameters.
+- [Get Started & Quanthreum Studio](https://quanthreum.com/start.md): Node onboarding commands for Windows, macOS, and Linux, hardware requirements, validator economics, self-healing catch-up sync, and Dec 20 onboarding / Jan 2 Genesis schedule.
+- [Quanthreum vs Market Quantum Chains](https://quanthreum.com/compare.md): Comparison contrasting legacy chains against Quanthreum's decentralized peer mesh, append-only ledger, self-healing node recovery, encrypted P2P transport, and Cold Safe Vaults.
+- [Strategic Roadmap 2026-2030+](https://quanthreum.com/future-whitepaper.md): Phased execution timeline covering Q4 2026 Mainnet Genesis, Q3-Q4 2027 exchange listings, Q1-Q2 2028 Layer 2 rollups, Q4 2028 Layer 3 shards, 2029 bridges, and 2030 readiness.
+- [Quanthreum Whitepaper](https://quanthreum.com/whitepaper.md): Formal specification of pure symmetric hashing, modular security agility, compact proof folding, parallel DAG peer mesh ordering, self-healing nodes, Cold Safe Vault custody, and 100M tokenomics.
+- [Contact Support & Official Channels](https://quanthreum.com/contact.md): Official email support@quanthreum.com, X (@quanthreum), Telegram community channel, and verified authority and security signals.
+
+## Optional
+
+- [Complete Technical Reference](https://quanthreum.com/llms-full.txt): Single-file consolidated summary of Quanthreum architecture, roadmap milestones, node requirements, tokenomics, and official channels.
+- [RFC 9727 API Catalog](https://quanthreum.com/.well-known/api-catalog): Machine-readable API linkset indexing live Quanthreum Bootnode, Testnet, and Version telemetry endpoints.

@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Launch a Quanthreum node with Quanthreum Studio on Windows, macOS, or Linux. Review hardware specs, Cold Safe Vaults, self-healing sync, and Mainnet countdown." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <title>Get Started with Quanthreum Studio · Quanthreum</title>
+  <link rel="canonical" href="https://quanthreum.com/start" />
+  <link rel="alternate" type="text/markdown" href="/start.md" />
+  <meta property="og:site_name" content="Quanthreum" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Get Started with Quanthreum Studio · Quanthreum" />
+  <meta property="og:description" content="Launch a Quanthreum node with Quanthreum Studio on Windows, macOS, or Linux. Review hardware specs, Cold Safe Vaults, self-healing sync, and Mainnet countdown." />
+  <meta property="og:url" content="https://quanthreum.com/start" />
+  <meta property="og:image" content="https://quanthreum.com/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Quanthreum Studio Node Onboarding" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Get Started with Quanthreum Studio · Quanthreum" />
+  <meta name="twitter:description" content="Launch a Quanthreum node with Quanthreum Studio on Windows, macOS, or Linux. Review hardware specs, Cold Safe Vaults, self-healing sync, and Mainnet countdown." />
+  <meta name="twitter:image" content="https://quanthreum.com/og-card.png" />
+  <link rel="icon" href="./favicon.png" type="image/png" />
+  <link rel="stylesheet" href="./tokens.css?v=9" />
+  <link rel="stylesheet" href="./base.css" />
+  <link rel="stylesheet" href="./styles.css?v=9" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://quanthreum.com/start#webpage",
+        "url": "https://quanthreum.com/start",
+        "name": "Get Started with Quanthreum Studio · Quanthreum",
+        "description": "Launch a Quanthreum node with Quanthreum Studio on Windows, macOS, or Linux. Review hardware specs, Cold Safe Vaults, self-healing sync, and Mainnet countdown.",
+        "isPartOf": {
+          "@id": "https://quanthreum.com/#website"
+        },
+        "datePublished": "2026-12-02",
+        "dateModified": "2026-12-18"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://quanthreum.com/start#studio",
+        "name": "Quanthreum Studio",
+        "operatingSystem": "Windows, macOS, Linux",
+        "applicationCategory": "DeveloperApplication",
+        "url": "https://quanthreum.com/start",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Quanthreum",
+          "url": "https://quanthreum.com/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Overview",
+            "item": "https://quanthreum.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Get Started",
+            "item": "https://quanthreum.com/start"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script defer src="./pages.js?v=9"></script>
+  <script defer src="./vendor/three.min.js"></script>
+  <script defer src="./vendor/logo-tex.js?v=2"></script>
+  <script defer src="./scene3d.js?v=9"></script>
+</head>
+<body data-page="start" data-overview="0" data-base-station="3">
+  <a class="visually-hidden skip-link" href="#start-workspace">Skip to onboarding guide</a>
+
+  <div class="webgl-stage">
+    <canvas id="qth-webgl-canvas" aria-label="Interactive 3D Quanthreum network mesh backdrop"></canvas>
+    <div class="webgl-vignette" aria-hidden="true"></div>
+    <div class="webgl-callout" id="qth-3d-callout" hidden></div>
+    <div class="webgl-fallback" id="qth-webgl-fallback" hidden>
+      <p>WebGL 3D context is unavailable on this browser.</p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="/">
+        <span class="brand-emblem">
+          <img class="brand-logo" src="./logo.png" alt="Quanthreum emblem" width="54" height="54" />
+        </span>
+        <span class="brand-copy">
+          <span class="brand-wordmark">Quanthreum</span>
+          <span class="brand-sub">Post-Quantum Protocol</span>
+        </span>
+      </a>
+      <nav class="header-nav" aria-label="Quanthreum pages">
+        <a class="nav-link" href="/">Overview</a>
+        <a class="nav-link is-active" href="/start" aria-current="page">Get Started</a>
+        <a class="nav-link" href="/compare">Compare</a>
+        <a class="nav-link" href="/future-whitepaper">Roadmap</a>
+        <a class="nav-link" href="/whitepaper">Whitepaper</a>
+        <a class="nav-link" href="/contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-sm mobile-menu-btn" id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer">Pages</button>
+        <button class="btn btn-sm" id="orbit-mode-btn" type="button" aria-pressed="true">Orbit Lock</button>
+        <button class="btn btn-sm" id="pause-motion-btn" type="button" aria-pressed="false">Pause</button>
+        <button class="btn btn-sm" id="theme-toggle-btn" type="button" aria-pressed="false">Light</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile page navigation" hidden>
+    <a class="drawer-link" href="/">Overview</a>
+    <a class="drawer-link is-active" href="/start" aria-current="page">Get Started</a>
+    <a class="drawer-link" href="/compare">Compare</a>
+    <a class="drawer-link" href="/future-whitepaper">Roadmap</a>
+    <a class="drawer-link" href="/whitepaper">Whitepaper</a>
+    <a class="drawer-link" href="/contact">Contact</a>
+  </nav>
+
+  <main class="workspace-shell" id="start-workspace">
+    <section class="glass-panel glass-panel--sheet">
+      <div class="roadmap-crest">
+        <div class="crest-orbit">
+          <div class="crest-ring" aria-hidden="true"></div>
+          <img class="crest-emblem" src="./logo.png" alt="Quanthreum Sovereign Shield" width="44" height="44" />
+        </div>
+        <div>
+          <h1 class="panel-title">Run your node through Quanthreum Studio.</h1>
+        </div>
+      </div>
+
+      <p class="panel-body">
+        Cold Safe Vault custody and self-healing sync run locally in Quanthreum Studio.
+      </p>
+
+      <div class="btn-group" role="group" aria-label="Select desktop platform">
+        <button class="btn btn-sm" type="button" data-os-tab="windows" aria-pressed="true">Windows Studio</button>
+        <button class="btn btn-sm" type="button" data-os-tab="macos" aria-pressed="false">macOS Studio</button>
+        <button class="btn btn-sm" type="button" data-os-tab="linux" aria-pressed="false">Linux Studio</button>
+      </div>
+
+      <div class="mono-readout">
+        <div class="mono-strong" id="os-suite-title">Quanthreum Studio (Windows)</div>
+        <div class="num" id="os-suite-cmd">.\Quanthreum-Studio.exe --datadir .\quanthreum-data</div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-primary" type="button" id="btn-copy-suite-cmd">Copy Launch Command</button>
+      </div>
+    </section>
+
+    <div class="workspace-grid">
+      <article class="glass-panel glass-panel--wide">
+        <h2 class="panel-title" id="cd-stage-title" data-pre-title="Mainnet Validator Onboarding: December 20, 2026" data-mid-title="Validator Onboarding Live · Genesis Block: January 2, 2027">Mainnet Validator Onboarding: December 20, 2026</h2>
+        <p class="panel-body" id="cd-stage-body" data-pre-body="Validator onboarding opens December 20, 2026, followed by Genesis Block #1 creation on January 2, 2027 (10,000 Quanthreum bond, up to 130.00 daily ceiling)." data-mid-body="Mainnet validator onboarding is live inside Quanthreum Studio. Genesis Block #1 creates January 2, 2027 (10,000 Quanthreum bond, up to 130.00 daily ceiling).">
+          Validator onboarding opens December 20, 2026, followed by Genesis Block <span class="num">#1</span> creation on January 2, 2027 (<span class="num">10,000</span> Quanthreum bond, up to <span class="num">130.00</span> daily ceiling).
+        </p>
+
+        <div class="countdown-grid" id="cd-timer-grid" role="timer" aria-label="Mainnet validator onboarding countdown">
+          <div class="countdown-cell">
+            <span class="countdown-num num" id="cd-days">00</span>
+            <span class="countdown-unit">Days</span>
+          </div>
+          <div class="countdown-cell">
+            <span class="countdown-num num" id="cd-hours">00</span>
+            <span class="countdown-unit">Hours</span>
+          </div>
+          <div class="countdown-cell">
+            <span class="countdown-num num" id="cd-mins">00</span>
+            <span class="countdown-unit">Minutes</span>
+          </div>
+          <div class="countdown-cell">
+            <span class="countdown-num num" id="cd-secs">00</span>
+            <span class="countdown-unit">Seconds</span>
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <a class="btn btn-primary" href="/">Back to Overview</a>
+          <a class="btn" href="/whitepaper">Protocol Specifications</a>
+          <a class="btn" href="/contact">Contact Support</a>
+        </div>
+      </article>
+
+      <article class="glass-panel glass-panel--wide">
+        <h2 class="panel-title">Quanthreum Studio Validator Architecture</h2>
+        <p class="panel-body">
+          Quanthreum Studio isolates Cold Safe Vault credentials with OS-backed encryption, discovers peers globally via gossip, and repairs ledger gaps automatically.
+        </p>
+
+        <div class="glass-metrics">
+          <div class="glass-stat">
+            <span class="glass-stat-value num">3.0 s</span>
+            <span class="glass-stat-label">Block Cadence</span>
+          </div>
+          <div class="glass-stat">
+            <span class="glass-stat-value num">10,000 Quanthreum</span>
+            <span class="glass-stat-label">Bonded Grant</span>
+          </div>
+          <div class="glass-stat">
+            <span class="glass-stat-value num">Up to 130 / day</span>
+            <span class="glass-stat-label">Daily Reward Cap</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <section class="aeo-shell aeo-shell--inline" aria-label="Validator Setup Guide and Node Specifications">
+      <article class="aeo-card">
+        <div class="aeo-header">
+          <h2 class="panel-title">Node Specifications and Dual-Key Vaults</h2>
+        </div>
+        <p class="aeo-summary">
+          Operators run Quanthreum Studio locally on Windows, macOS, or Linux, isolating offline Cold Safe Vault credentials with zero browser wallet exposure.
+        </p>
+
+        <div class="aeo-table-wrap">
+          <table class="aeo-table">
+            <thead>
+              <tr>
+                <th>Requirement</th>
+                <th>Specification</th>
+                <th>Role</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Compute and RAM</td>
+                <td>4 AVX2/Neon cores, 8 GB RAM</td>
+                <td>Parallel Quantum-Safe signing (&lt;1 ms) and peer verification</td>
+              </tr>
+              <tr>
+                <td>Storage Engine</td>
+                <td>100 GB NVMe, <code>~/.quanthreum/</code></td>
+                <td>Append-only indexed ledger with instant range catch-up</td>
+              </tr>
+              <tr>
+                <td>Network Mesh</td>
+                <td>TCP port 8545 &amp; encrypted P2P</td>
+                <td>Global peer gossip, NAT relay fallback, and historical block sync</td>
+              </tr>
+              <tr>
+                <td>Staking Bond</td>
+                <td>10,000 Quanthreum threshold</td>
+                <td>Secures peer-verified blocks up to 130.00 daily rewards</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ol class="aeo-steps">
+          <li>Launch Quanthreum Studio on Windows, macOS, or Linux with zero central configuration required.</li>
+          <li>Create an offline Cold Safe Vault inside Studio to isolate principal balances from hot validator signing keys.</li>
+          <li>Sync full Genesis-to-tip blocks automatically from global peers and activate continuous self-healing monitoring.</li>
+        </ol>
+
+        <div class="aeo-qa-grid">
+          <div class="aeo-qa-item">
+            <h3>Why no browser wallet?</h3>
+            <p>Quanthreum Studio encrypts Cold Safe Vault secrets natively on disk so keys never touch browser scripts.</p>
+          </div>
+          <div class="aeo-qa-item">
+            <h3>How do self-healing nodes work?</h3>
+            <p>Background integrity checks automatically detect missing blocks or dropped links and restore ledger continuity from healthy peers.</p>
+          </div>
+          <div class="aeo-qa-item">
+            <h3>Where is the Explorer hosted?</h3>
+            <p>Live network metrics and validator telemetry run on the dedicated Explorer subdomain alongside direct peer verification.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div class="toast-bar" id="qth-toast-bar" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

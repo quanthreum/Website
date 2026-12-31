@@ -1,0 +1,47 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://quanthreum.com/api/bootnode",
+      "service-desc": [
+        {
+          "href": "https://quanthreum.com/whitepaper",
+          "type": "text/html"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://quanthreum.com/start",
+          "type": "text/html"
+        },
+        {
+          "href": "https://quanthreum.com/llms.txt",
+          "type": "text/plain"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://quanthreum.com/api/bootnode",
+          "type": "application/json"
+        }
+      ]
+    },
+    {
+      "anchor": "https://quanthreum.com/api/testnet",
+      "service-doc": [
+        {
+          "href": "https://quanthreum.com/start.md",
+          "type": "text/markdown"
+        }
+      ]
+    },
+    {
+      "anchor": "https://quanthreum.com/api/version",
+      "service-doc": [
+        {
+          "href": "https://quanthreum.com/start",
+          "type": "text/html"
+        }
+      ]
+    }
+  ]
+}

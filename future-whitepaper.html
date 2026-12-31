@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Quanthreum strategic roadmap from Q4 2026 Mainnet Genesis and Q3-Q4 2027 exchange listings through Q1-Q2 2028 rollups, Q4 2028 shards, and 2030 readiness." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <title>Strategic Roadmap 2026 to 2030+ · Quanthreum</title>
+  <link rel="canonical" href="https://quanthreum.com/future-whitepaper" />
+  <link rel="alternate" type="text/markdown" href="/future-whitepaper.md" />
+  <meta property="og:site_name" content="Quanthreum" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Strategic Roadmap 2026 to 2030+ · Quanthreum" />
+  <meta property="og:description" content="Quanthreum strategic roadmap from Q4 2026 Mainnet Genesis and Q3-Q4 2027 exchange listings through Q1-Q2 2028 rollups, Q4 2028 shards, and 2030 readiness." />
+  <meta property="og:url" content="https://quanthreum.com/future-whitepaper" />
+  <meta property="og:image" content="https://quanthreum.com/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Quanthreum Strategic Roadmap 2026 to 2030+" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Strategic Roadmap 2026 to 2030+ · Quanthreum" />
+  <meta name="twitter:description" content="Quanthreum strategic roadmap from Q4 2026 Mainnet Genesis and Q3-Q4 2027 exchange listings through Q1-Q2 2028 rollups, Q4 2028 shards, and 2030 readiness." />
+  <meta name="twitter:image" content="https://quanthreum.com/og-card.png" />
+  <link rel="icon" href="./favicon.png" type="image/png" />
+  <link rel="stylesheet" href="./tokens.css?v=9" />
+  <link rel="stylesheet" href="./base.css" />
+  <link rel="stylesheet" href="./styles.css?v=9" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://quanthreum.com/future-whitepaper#webpage",
+        "url": "https://quanthreum.com/future-whitepaper",
+        "name": "Strategic Roadmap 2026 to 2030+ · Quanthreum",
+        "description": "Quanthreum strategic roadmap from Q4 2026 Mainnet Genesis and Q3-Q4 2027 exchange listings through Q1-Q2 2028 rollups, Q4 2028 shards, and 2030 readiness.",
+        "isPartOf": {
+          "@id": "https://quanthreum.com/#website"
+        },
+        "datePublished": "2026-12-02",
+        "dateModified": "2026-12-18"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Overview",
+            "item": "https://quanthreum.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Strategic Roadmap",
+            "item": "https://quanthreum.com/future-whitepaper"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script defer src="./pages.js?v=9"></script>
+  <script defer src="./vendor/three.min.js"></script>
+  <script defer src="./vendor/logo-tex.js?v=2"></script>
+  <script defer src="./scene3d.js?v=9"></script>
+</head>
+<body data-page="roadmap" data-overview="1" data-roadmap-scroll="1" data-base-station="0">
+  <a class="visually-hidden skip-link" href="#rm-phase1">Skip to roadmap milestones</a>
+
+  <div class="webgl-stage">
+    <canvas
+      id="qth-webgl-canvas"
+      aria-label="Scrollable interactive 3D Quanthreum roadmap flythrough showcasing Genesis Core, Quantum Shield, Exchange Columns, Execution Tiers, and Sovereign Portal."
+    ></canvas>
+    <div class="webgl-vignette" aria-hidden="true"></div>
+    <div class="webgl-callout" id="qth-3d-callout" hidden></div>
+    <div class="webgl-fallback" id="qth-webgl-fallback" hidden>
+      <p>WebGL 3D context is unavailable on this browser. Milestone cards below remain active offline.</p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="/">
+        <span class="brand-emblem">
+          <img class="brand-logo" src="./logo.png" alt="Quanthreum emblem" width="54" height="54" />
+        </span>
+        <span class="brand-copy">
+          <span class="brand-wordmark">Quanthreum</span>
+          <span class="brand-sub">Post-Quantum Protocol</span>
+        </span>
+      </a>
+      <nav class="header-nav" aria-label="Quanthreum pages">
+        <a class="nav-link" href="/">Overview</a>
+        <a class="nav-link" href="/start">Get Started</a>
+        <a class="nav-link" href="/compare">Compare</a>
+        <a class="nav-link is-active" href="/future-whitepaper" aria-current="page">Roadmap</a>
+        <a class="nav-link" href="/whitepaper">Whitepaper</a>
+        <a class="nav-link" href="/contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-sm mobile-menu-btn" id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer">Pages</button>
+        <button class="btn btn-sm" id="orbit-mode-btn" type="button" aria-pressed="false" title="Toggle Free Orbit camera lock">Orbit</button>
+        <button class="btn btn-sm" id="pause-motion-btn" type="button" aria-pressed="false" title="Pause idle 3D animation">Pause</button>
+        <button class="btn btn-sm" id="theme-toggle-btn" type="button" aria-pressed="false" title="Switch Basalt Dark and Travertine Light themes">Light</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile page navigation" hidden>
+    <a class="drawer-link" href="/">Overview</a>
+    <a class="drawer-link" href="/start">Get Started</a>
+    <a class="drawer-link" href="/compare">Compare</a>
+    <a class="drawer-link is-active" href="/future-whitepaper" aria-current="page">Roadmap</a>
+    <a class="drawer-link" href="/whitepaper">Whitepaper</a>
+    <a class="drawer-link" href="/contact">Contact</a>
+  </nav>
+
+  <div class="scroll-spine" aria-hidden="true">
+    <div class="scroll-spine-bar" id="scroll-spine-bar"></div>
+  </div>
+
+  <nav class="chapter-rail" aria-label="Roadmap milestone quick jump">
+    <a class="rail-dot is-active" href="#rm-phase1" data-nav-chapter="0" aria-label="Q4 2026 Genesis Hardening">01</a>
+    <a class="rail-dot" href="#rm-phase2" data-nav-chapter="1" aria-label="Q3 to Q4 2027 Exchange Listings">02</a>
+    <a class="rail-dot" href="#rm-phase3" data-nav-chapter="2" aria-label="Q1 to Q2 2028 Layer 2 Rollups">03</a>
+    <a class="rail-dot" href="#rm-phase4" data-nav-chapter="3" aria-label="Q4 2028 Layer 3 App-Shards">04</a>
+    <a class="rail-dot" href="#rm-phase5" data-nav-chapter="4" aria-label="2029 Inter-Chain Bridges">05</a>
+    <a class="rail-dot" href="#rm-phase6" data-nav-chapter="5" aria-label="2029 to 2030 Horizon Governance">06</a>
+  </nav>
+
+  <main class="spatial-story">
+    <section class="chapter chapter--hero chapter--left" id="rm-phase1" data-chapter="0" data-station-title="Q4 2026 · Mainnet Genesis">
+      <article class="glass-panel">
+        <div class="roadmap-crest">
+          <div class="crest-orbit">
+            <div class="crest-ring" aria-hidden="true"></div>
+            <img class="crest-emblem" src="./logo.png" alt="Animated Official Quanthreum Shield Logo" width="44" height="44" />
+          </div>
+          <div>
+            <span class="panel-label">Milestone 01 · Q4 2026</span>
+            <h1 class="panel-title panel-title--hero">Mainnet Genesis &amp; Core Hardening.</h1>
+          </div>
+        </div>
+        <p class="panel-lead">
+          Onboarding opens Dec 20; Genesis Block creates Jan 2, 2027.
+        </p>
+        <ul class="milestone-list">
+          <li class="milestone-item"><strong>Decentralized Peer Mesh:</strong> Parallel block ordering at <span class="num">~1,000 TPS</span> with deterministic <span class="num">3s</span> cadence.</li>
+          <li class="milestone-item"><strong>100M Supply &amp; Base-Fee Burn:</strong> Continuous fee burning paired with up to <span class="num">130.00 Quanthreum/day</span> validator caps.</li>
+          <li class="milestone-item"><strong>Quanthreum Studio &amp; Self-Healing:</strong> Append-only indexed ledger, Cold Safe Vaults, and global peer sync on Windows, macOS, and Linux.</li>
+        </ul>
+        <div class="btn-group">
+          <a class="btn btn-primary" href="#rm-phase2">Scroll Future Phases</a>
+          <a class="btn" href="/start">Quanthreum Studio</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="chapter chapter--right" id="rm-phase2" data-chapter="1" data-station-title="Q3-Q4 2027 · Exchange Listings">
+      <article class="glass-panel glass-panel--wide">
+        <span class="panel-label">Milestone 02 · Q3 to Q4 2027</span>
+        <h2 class="panel-title">Global Exchange Listings &amp; Liquidity.</h2>
+        <p class="panel-body">
+          Dedicated <span class="num">Q3 to Q4 2027</span> global venue rollout expanding Quanthreum market access and institutional capital depth.
+        </p>
+        <div class="glass-metrics">
+          <div class="glass-stat">
+            <span class="glass-stat-value num">Q3 / Q4 2027</span>
+            <span class="glass-stat-label">Listing Window</span>
+          </div>
+          <div class="glass-stat">
+            <span class="glass-stat-value num">Quanthreum / USDT</span>
+            <span class="glass-stat-label">Primary Markets</span>
+          </div>
+          <div class="glass-stat">
+            <span class="glass-stat-value num">24 Months</span>
+            <span class="glass-stat-label">Syndicate Vesting</span>
+          </div>
+        </div>
+        <ul class="milestone-list">
+          <li class="milestone-item"><strong>Tier-1 CEX &amp; DEX Onboarding:</strong> Spot and derivative markets paired against USDT, USDC, and Bitcoin liquidity.</li>
+          <li class="milestone-item"><strong>Institutional Market Makers:</strong> Deep continuous liquidity books via regulated market-making desks.</li>
+          <li class="milestone-item"><strong>Venture Syndicate Alignment:</strong> Strategic security &amp; Web3 funds on locked long-term vesting schedules.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="chapter chapter--left" id="rm-phase3" data-chapter="2" data-station-title="Q1-Q2 2028 · Layer 2 Rollups">
+      <article class="glass-panel">
+        <span class="panel-label">Milestone 03 · Q1 to Q2 2028</span>
+        <h2 class="panel-title">Layer 2 Rollups &amp; Quantum Exchange.</h2>
+        <p class="panel-body">
+          Begin high-throughput Layer 2 scaling in <span class="num">Q1 to Q2 2028</span> anchored by L1 Quantum-Safe finality.
+        </p>
+        <ul class="milestone-list">
+          <li class="milestone-item"><strong>20,000+ TPS Proof Rollups:</strong> Compact off-chain proof batching delivering sub-<span class="num">500 ms</span> soft finality.</li>
+          <li class="milestone-item"><strong>Quantum Exchange &amp; AMM:</strong> Zero-MEV algorithmic liquidity swapping with quantum-resistant settlement proofs.</li>
+          <li class="milestone-item"><strong>Encrypted Mesh Relays:</strong> Distributed pure-hash data availability &amp; native payment rails.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="chapter chapter--right" id="rm-phase4" data-chapter="3" data-station-title="Q4 2028 · Layer 3 & Use Cases">
+      <article class="glass-panel glass-panel--wide">
+        <span class="panel-label">Milestone 04 · Q4 2028</span>
+        <h2 class="panel-title">Layer 3 App-Chains &amp; Use-Case Integration.</h2>
+        <p class="panel-body">
+          Launch <span class="num">100,000+ TPS</span> Layer 3 app-chains in <span class="num">Q4 2028</span> for enterprise custody and payments.
+        </p>
+        <ul class="milestone-list">
+          <li class="milestone-item"><strong>Layer 3 Execution Shards:</strong> Dedicated sub-<span class="num">10 ms</span> execution loops for high-frequency finance and enterprise apps.</li>
+          <li class="milestone-item"><strong>Enterprise Hardware Custody APIs:</strong> Direct SDK &amp; hardware signer pipelines for banks, corporate treasuries, and funds.</li>
+          <li class="milestone-item"><strong>Production dApp &amp; Payment Suites:</strong> Merchant POS settlement, tokenized assets, and verifiable identity systems.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="chapter chapter--left" id="rm-phase5" data-chapter="4" data-station-title="2029 · Quantum Bridges">
+      <article class="glass-panel">
+        <span class="panel-label">Milestone 05 · 2029</span>
+        <h2 class="panel-title">Inter-Chain Quantum Bridges &amp; Oracles.</h2>
+        <p class="panel-body">
+          Shield cross-chain digital reserves before classical elliptic curves reach quantum break thresholds.
+        </p>
+        <ul class="milestone-list">
+          <li class="milestone-item"><strong>BTC &amp; ETH Safe-Harbor Relays:</strong> Trustless bidirectional light clients wrapping external assets inside Quantum-Safe vaults.</li>
+          <li class="milestone-item"><strong>Post-Quantum Oracles &amp; Feeds:</strong> Verifiable off-chain data &amp; randomness streams immune to quantum interception.</li>
+          <li class="milestone-item"><strong>Treasury Settlement Rails:</strong> Auditable tokenized sovereign bonds, metals, and institutional credit rails.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="chapter chapter--closing chapter--right" id="rm-phase6" data-chapter="5" data-station-title="2029-2030+ · Horizon Governance">
+      <article class="glass-panel glass-panel--wide">
+        <div class="roadmap-crest">
+          <div class="crest-orbit">
+            <div class="crest-ring" aria-hidden="true"></div>
+            <img class="crest-emblem" src="./logo.png" alt="Animated Quanthreum Hexagon Emblem" width="44" height="44" />
+          </div>
+          <div>
+            <span class="panel-label">Milestone 06 · 2029 to 2030+</span>
+            <h2 class="panel-title">Sovereign Governance &amp; 2030 Horizon.</h2>
+          </div>
+        </div>
+
+        <ul class="milestone-list">
+          <li class="milestone-item"><strong>Autonomous Community Governance:</strong> Stake-weighted post-quantum community voting across protocol upgrades.</li>
+          <li class="milestone-item"><strong>Resilient Global Validator Mesh:</strong> Multi-region peer routing continuity independent of single-point fiber routes.</li>
+        </ul>
+
+        <div class="countdown-grid" role="timer" aria-label="2030 Quantum Horizon countdown">
+          <div class="countdown-cell">
+            <span class="countdown-num num" id="y2q-days">00</span>
+            <span class="countdown-unit">Days</span>
+          </div>
+          <div class="countdown-cell">
+            <span class="countdown-num num" id="y2q-hours">00</span>
+            <span class="countdown-unit">Hours</span>
+          </div>
+          <div class="countdown-cell">
+            <span class="countdown-num num" id="y2q-mins">00</span>
+            <span class="countdown-unit">Minutes</span>
+          </div>
+          <div class="countdown-cell">
+            <span class="countdown-num num" id="y2q-secs">00</span>
+            <span class="countdown-unit">Seconds</span>
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <a class="btn btn-primary" href="#rm-phase1">Replay Roadmap</a>
+          <a class="btn" href="/">Overview Portal</a>
+          <a class="btn" href="/whitepaper">Whitepaper</a>
+        </div>
+
+        <p class="colophon-note">
+          Support: <a class="text-accent" href="mailto:support@quanthreum.com">support@quanthreum.com</a>,
+          <a class="text-accent" href="https://github.com/quanthreum/Website" target="_blank" rel="noopener noreferrer">GitHub</a>.<br />
+          Legal: <a class="text-accent" href="/privacy">Privacy</a>,
+          <a class="text-accent" href="/terms">Terms</a>.
+        </p>
+      </article>
+    </section>
+
+    <section class="aeo-shell" id="rm-reference" aria-label="Roadmap Milestone Matrix and Timeline FAQ">
+      <article class="aeo-card">
+        <div class="aeo-header">
+          <h2 class="panel-title">Roadmap Summary</h2>
+        </div>
+
+        <div class="aeo-table-wrap">
+          <table class="aeo-table">
+            <thead>
+              <tr>
+                <th>Phase</th>
+                <th>Window</th>
+                <th>Target</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Genesis</td>
+                <td>Dec 20 · Jan 2</td>
+                <td>L1 Peer Mesh</td>
+              </tr>
+              <tr>
+                <td>Listings</td>
+                <td>Q3/Q4 2027</td>
+                <td>Exchanges</td>
+              </tr>
+              <tr>
+                <td>Layer 2</td>
+                <td>Q1/Q2 2028</td>
+                <td>Rollups</td>
+              </tr>
+              <tr>
+                <td>Layer 3</td>
+                <td>Q4 2028</td>
+                <td>App-Shards</td>
+              </tr>
+              <tr>
+                <td>Bridges</td>
+                <td>2029</td>
+                <td>BTC/ETH</td>
+              </tr>
+              <tr>
+                <td>Horizon</td>
+                <td>2029+</td>
+                <td>Governance</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div class="toast-bar" id="qth-toast-bar" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Quanthreum whitepaper detailing decentralized peer mesh ordering, Quantum-Safe hashing, append-only ledger stability, Cold Safe Vaults, and supply rules." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <title>Technical Whitepaper · Quanthreum Layer 1 Protocol</title>
+  <link rel="canonical" href="https://quanthreum.com/whitepaper" />
+  <link rel="alternate" type="text/markdown" href="/whitepaper.md" />
+  <meta property="og:site_name" content="Quanthreum" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Technical Whitepaper · Quanthreum Layer 1 Protocol" />
+  <meta property="og:description" content="Quanthreum whitepaper detailing decentralized peer mesh ordering, Quantum-Safe hashing, append-only ledger stability, Cold Safe Vaults, and supply rules." />
+  <meta property="og:url" content="https://quanthreum.com/whitepaper" />
+  <meta property="og:image" content="https://quanthreum.com/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Quanthreum Technical Whitepaper Specification" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Technical Whitepaper · Quanthreum Layer 1 Protocol" />
+  <meta name="twitter:description" content="Quanthreum whitepaper detailing decentralized peer mesh ordering, Quantum-Safe hashing, append-only ledger stability, Cold Safe Vaults, and supply rules." />
+  <meta name="twitter:image" content="https://quanthreum.com/og-card.png" />
+  <link rel="icon" href="./favicon.png" type="image/png" />
+  <link rel="stylesheet" href="./tokens.css?v=9" />
+  <link rel="stylesheet" href="./base.css" />
+  <link rel="stylesheet" href="./styles.css?v=9" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://quanthreum.com/whitepaper#article",
+        "headline": "Quanthreum Decentralized Post-Quantum Layer 1 Specification",
+        "description": "Quanthreum whitepaper detailing decentralized peer mesh ordering, Quantum-Safe hashing, append-only ledger stability, Cold Safe Vaults, and supply rules.",
+        "url": "https://quanthreum.com/whitepaper",
+        "image": "https://quanthreum.com/og-card.png",
+        "proficiencyLevel": "Expert",
+        "datePublished": "2026-12-02",
+        "dateModified": "2026-12-18",
+        "author": {
+          "@type": "Organization",
+          "name": "Quanthreum",
+          "url": "https://quanthreum.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Quanthreum",
+          "url": "https://quanthreum.com/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Overview",
+            "item": "https://quanthreum.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Technical Whitepaper",
+            "item": "https://quanthreum.com/whitepaper"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script defer src="./pages.js?v=9"></script>
+  <script defer src="./vendor/three.min.js"></script>
+  <script defer src="./vendor/logo-tex.js?v=2"></script>
+  <script defer src="./scene3d.js?v=9"></script>
+</head>
+<body data-page="whitepaper" data-overview="1" data-whitepaper-scroll="1" data-base-station="0">
+  <a class="visually-hidden skip-link" href="#wp-abstract">Skip to whitepaper specification</a>
+
+  <div class="webgl-stage">
+    <canvas
+      id="qth-webgl-canvas"
+      aria-label="Interactive 3D architectural stage accompanying the Quanthreum Technical Whitepaper."
+    ></canvas>
+    <div class="webgl-vignette" aria-hidden="true"></div>
+    <div class="webgl-callout" id="qth-3d-callout" hidden></div>
+    <div class="webgl-fallback" id="qth-webgl-fallback" hidden>
+      <p>WebGL 3D context is unavailable on this browser. Whitepaper specifications below remain active offline.</p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="/">
+        <span class="brand-emblem">
+          <img class="brand-logo" src="./logo.png" alt="Quanthreum emblem" width="54" height="54" />
+        </span>
+        <span class="brand-copy">
+          <span class="brand-wordmark">Quanthreum</span>
+          <span class="brand-sub">Post-Quantum Protocol</span>
+        </span>
+      </a>
+      <nav class="header-nav" aria-label="Quanthreum pages">
+        <a class="nav-link" href="/">Overview</a>
+        <a class="nav-link" href="/start">Get Started</a>
+        <a class="nav-link" href="/compare">Compare</a>
+        <a class="nav-link" href="/future-whitepaper">Roadmap</a>
+        <a class="nav-link is-active" href="/whitepaper" aria-current="page">Whitepaper</a>
+        <a class="nav-link" href="/contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-sm mobile-menu-btn" id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer">Pages</button>
+        <button class="btn btn-sm" id="orbit-mode-btn" type="button" aria-pressed="false" title="Toggle Free Orbit camera lock">Orbit</button>
+        <button class="btn btn-sm" id="pause-motion-btn" type="button" aria-pressed="false" title="Pause idle 3D animation">Pause</button>
+        <button class="btn btn-sm" id="theme-toggle-btn" type="button" aria-pressed="false" title="Switch Basalt Dark and Travertine Light themes">Light</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile page navigation" hidden>
+    <a class="drawer-link" href="/">Overview</a>
+    <a class="drawer-link" href="/start">Get Started</a>
+    <a class="drawer-link" href="/compare">Compare</a>
+    <a class="drawer-link" href="/future-whitepaper">Roadmap</a>
+    <a class="drawer-link is-active" href="/whitepaper" aria-current="page">Whitepaper</a>
+    <a class="drawer-link" href="/contact">Contact</a>
+  </nav>
+
+  <div class="scroll-spine" aria-hidden="true">
+    <div class="scroll-spine-bar" id="scroll-spine-bar"></div>
+  </div>
+
+  <nav class="chapter-rail" aria-label="Whitepaper section quick jump">
+    <a class="rail-dot is-active" href="#wp-abstract" data-nav-chapter="0" aria-label="Section 1 Abstract and Quantum Threat">01</a>
+    <a class="rail-dot" href="#wp-crypto" data-nav-chapter="1" aria-label="Section 2 Cryptographic Agility">02</a>
+    <a class="rail-dot" href="#wp-stark" data-nav-chapter="2" aria-label="Section 3 Ledger Stability and Proof Scaling">03</a>
+    <a class="rail-dot" href="#wp-consensus" data-nav-chapter="3" aria-label="Section 4 Decentralized Mesh Consensus">04</a>
+    <a class="rail-dot" href="#wp-governance" data-nav-chapter="4" aria-label="Section 5 Validators and Custody">05</a>
+    <a class="rail-dot" href="#wp-tokenomics" data-nav-chapter="5" aria-label="Section 6 Tokenomics and Allocation">06</a>
+  </nav>
+
+  <main class="spatial-story">
+    <section class="chapter chapter--hero chapter--left" id="wp-abstract" data-chapter="0" data-station-title="Section 01 · Protocol Abstract">
+      <article class="glass-panel">
+        <div class="roadmap-crest">
+          <div class="crest-orbit">
+            <div class="crest-ring" aria-hidden="true"></div>
+            <img class="crest-emblem" src="./logo.png" alt="Animated Official Quanthreum Shield Logo" width="44" height="44" />
+          </div>
+          <div>
+            <span class="panel-label">Quanthreum Whitepaper · Section 01</span>
+            <h1 class="panel-title panel-title--hero">Pure Hash-Native Layer 1 Specification.</h1>
+          </div>
+        </div>
+        <p class="panel-lead">
+          Information-theoretic symmetric hash security built without vulnerable elliptic curves.
+        </p>
+        <ul class="milestone-list">
+          <li class="milestone-item"><strong>Quantum Threat Model:</strong> Classical curves collapse in polynomial time once large-scale quantum hardware stabilizes.</li>
+          <li class="milestone-item"><strong>512-Bit Entropy:</strong> Sovereign recovery keys preserve <span class="num">256</span> unbreakable bits under Grover search bounds.</li>
+          <li class="milestone-item"><strong>Zero Legacy Exposure:</strong> Consensus avoids structured curve or brittle lattice assumptions using symmetric random-oracle hashing.</li>
+        </ul>
+        <div class="btn-group">
+          <a class="btn btn-primary" href="#wp-crypto">Read Security Architecture</a>
+          <a class="btn" href="/start">Quanthreum Studio</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="chapter chapter--right" id="wp-crypto" data-chapter="1" data-station-title="Section 02 · Cryptographic Agility">
+      <article class="glass-panel glass-panel--wide">
+        <span class="panel-label">Quanthreum Whitepaper · Section 02</span>
+        <h2 class="panel-title">Modular Quantum-Safe Security Engine.</h2>
+        <p class="panel-body">
+          The Quanthreum Core Engine swaps verification suites with zero hard forks.
+        </p>
+        <ul class="milestone-list">
+          <li class="milestone-item"><strong>Hash-Tree Default:</strong> Parallel hash proofs (<span class="num">&lt;1 ms</span> verify) secure vaults and validators.</li>
+          <li class="milestone-item"><strong>Stateless Fallback Tier:</strong> Durable hash signatures protect long-lived contract settlements.</li>
+          <li class="milestone-item"><strong>Fast Payment Mode:</strong> Compact signature profiles support high-frequency transfers.</li>
+          <li class="milestone-item"><strong>Encrypted P2P Mesh:</strong> Ephemeral key wrapping and mutual TLS stop traffic capture.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="chapter chapter--left" id="wp-stark" data-chapter="2" data-station-title="Section 03 · Proof Scaling & Ledger Storage">
+      <article class="glass-panel glass-panel--wide">
+        <span class="panel-label">Quanthreum Whitepaper · Section 03</span>
+        <h2 class="panel-title">Compact Proof Folding &amp; Append-Only Ledger.</h2>
+        <p class="panel-body">
+          Off-chain proof folding pairs with an append-only ledger to keep 24/7 nodes fast.
+        </p>
+        <div class="glass-metrics">
+          <div class="glass-stat">
+            <span class="glass-stat-value num">64 Bytes</span>
+            <span class="glass-stat-label">Compact Proof Root</span>
+          </div>
+          <div class="glass-stat">
+            <span class="glass-stat-value num">5,000</span>
+            <span class="glass-stat-label">Parallel Batch Sigs</span>
+          </div>
+          <div class="glass-stat">
+            <span class="glass-stat-value num">O(1) Sync</span>
+            <span class="glass-stat-label">Indexed Range Reads</span>
+          </div>
+        </div>
+        <ul class="milestone-list">
+          <li class="milestone-item"><strong>Zero State Bloat:</strong> Nodes fold <span class="num">5,000</span> proofs into one <span class="num">64</span>-byte root.</li>
+          <li class="milestone-item"><strong>Append-Only Ledger:</strong> Byte-offset storage gives <span class="num">O(1)</span> writes and multi-day uptime.</li>
+          <li class="milestone-item"><strong>Scaled Capacity:</strong> <span class="num">~1,000 TPS</span> on L1, <span class="num">20,000+</span> on L2, <span class="num">100,000+</span> on L3.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="chapter chapter--right" id="wp-consensus" data-chapter="3" data-station-title="Section 04 · Decentralized Mesh & Self-Healing">
+      <article class="glass-panel glass-panel--wide">
+        <span class="panel-label">Quanthreum Whitepaper · Section 04</span>
+        <h2 class="panel-title">Decentralized Peer Mesh &amp; Self-Healing Nodes.</h2>
+        <p class="panel-body">
+          Parallel ordering and epidemic peer gossip deliver deterministic finality without central coordinators.
+        </p>
+        <ul class="milestone-list">
+          <li class="milestone-item"><strong>Parallel Ordering:</strong> Every <span class="num">3s</span> round links tips globally with no leader bottleneck.</li>
+          <li class="milestone-item"><strong>Global Catch-Up:</strong> New nodes sync Genesis-to-tip history via outbound NAT relays.</li>
+          <li class="milestone-item"><strong>Self-Healing Agent:</strong> Automated checks repair missing gaps and stalled peer links.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="chapter chapter--left" id="wp-governance" data-chapter="4" data-station-title="Section 05 · Validators & Custody">
+      <article class="glass-panel glass-panel--wide">
+        <span class="panel-label">Quanthreum Whitepaper · Section 05</span>
+        <h2 class="panel-title">Validator Governance, Cold Safe Vaults &amp; Hardware.</h2>
+        <div class="glass-metrics glass-metrics--four">
+          <div class="glass-stat">
+            <span class="glass-stat-value num">10,000</span>
+            <span class="glass-stat-label">Quanthreum Bond</span>
+          </div>
+          <div class="glass-stat">
+            <span class="glass-stat-value num">Up to 130.00</span>
+            <span class="glass-stat-label">Daily Reward Cap</span>
+          </div>
+          <div class="glass-stat">
+            <span class="glass-stat-value num">7-Day Cycle</span>
+            <span class="glass-stat-label">Automated Cold Sweep</span>
+          </div>
+          <div class="glass-stat">
+            <span class="glass-stat-value num">8.5% to 12.0%</span>
+            <span class="glass-stat-label">Target Baseline APR</span>
+          </div>
+        </div>
+        <ul class="milestone-list">
+          <li class="milestone-item"><strong>Cold Safe Vault:</strong> Encrypted local custody keeps principal offline while hot keys sign blocks.</li>
+          <li class="milestone-item"><strong>Slashing Rules:</strong> Downtime incurs <span class="num">0.1%</span>; equivocation slashes <span class="num">10%</span> bond.</li>
+          <li class="milestone-item"><strong>Node Specs:</strong> <span class="num">4</span> AVX2/Neon cores, <span class="num">8 GB</span> RAM, <span class="num">100 GB</span> NVMe, port <span class="num">8545</span>.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="chapter chapter--closing chapter--right" id="wp-tokenomics" data-chapter="5" data-station-title="Section 06 · Monetary Policy & Allocation">
+      <article class="glass-panel glass-panel--wide">
+        <div class="roadmap-crest">
+          <div class="crest-orbit">
+            <div class="crest-ring" aria-hidden="true"></div>
+            <img class="crest-emblem" src="./logo.png" alt="Animated Quanthreum Hexagon Emblem" width="44" height="44" />
+          </div>
+          <div>
+            <span class="panel-label">Quanthreum Whitepaper · Section 06</span>
+            <h2 class="panel-title">Deflationary Tokenomics &amp; Supply Allocation.</h2>
+          </div>
+        </div>
+
+        <p class="panel-body">
+          <code>S(t) = S_genesis + Sum Mint - Sum Burn</code> constrains a <span class="num">100,000,000</span> Quanthreum hard cap via <span class="num">100%</span> base-fee burning against <span class="num">0.004513888</span> per-block subsidies.
+        </p>
+
+        <div class="glass-metrics glass-metrics--four">
+          <div class="glass-stat">
+            <span class="glass-stat-value num">40,000,000</span>
+            <span class="glass-stat-label">40% Institutional Reserve</span>
+          </div>
+          <div class="glass-stat">
+            <span class="glass-stat-value num">30,000,000</span>
+            <span class="glass-stat-label">30% Validator Pool</span>
+          </div>
+          <div class="glass-stat">
+            <span class="glass-stat-value num">20,000,000</span>
+            <span class="glass-stat-label">20% Ecosystem Grants</span>
+          </div>
+          <div class="glass-stat">
+            <span class="glass-stat-value num">10,000,000</span>
+            <span class="glass-stat-label">10% Genesis Onboarding</span>
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <a class="btn btn-primary" href="#wp-abstract">Top of Whitepaper</a>
+          <a class="btn" href="/future-whitepaper">Roadmap</a>
+          <a class="btn" href="/">Overview Portal</a>
+        </div>
+
+        <p class="colophon-note">
+          Support: <a class="text-accent" href="mailto:support@quanthreum.com">support@quanthreum.com</a>,
+          <a class="text-accent" href="https://github.com/quanthreum/Website" target="_blank" rel="noopener noreferrer">GitHub</a>.<br />
+          Legal: <a class="text-accent" href="/privacy">Privacy</a>,
+          <a class="text-accent" href="/terms">Terms</a>.
+        </p>
+      </article>
+    </section>
+
+    <section class="aeo-shell" id="wp-reference" aria-label="Whitepaper Parameter Matrix and Specification FAQ">
+      <article class="aeo-card">
+        <div class="aeo-header">
+          <h2 class="panel-title">Protocol Summary</h2>
+        </div>
+
+        <div class="aeo-table-wrap">
+          <table class="aeo-table">
+            <thead>
+              <tr>
+                <th>System</th>
+                <th>Architecture</th>
+                <th>Parameter</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Signatures</td>
+                <td>Quantum-Safe Hash</td>
+                <td>512-bit</td>
+              </tr>
+              <tr>
+                <td>Mesh Routing</td>
+                <td>Peer Gossip &amp; TLS</td>
+                <td>NAT Relay</td>
+              </tr>
+              <tr>
+                <td>Ledger Storage</td>
+                <td>Append-Only Index</td>
+                <td>O(1) Sync</td>
+              </tr>
+              <tr>
+                <td>Monetary</td>
+                <td>Base-Fee Burn</td>
+                <td>100M Cap</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="aeo-qa-grid">
+          <div class="aeo-qa-item">
+            <h3>Quantum-Safe?</h3>
+            <p>Symmetric hash proofs resist quantum period-finding attacks.</p>
+          </div>
+          <div class="aeo-qa-item">
+            <h3>Node Resilience?</h3>
+            <p>Append-only logs and self-healing sync keep nodes online 24/7.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div class="toast-bar" id="qth-toast-bar" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
