@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Quanthreum onboarding page with verified BEP-20 USDT deposit address, QR code, and Acknowledgment Transaction ID submission." />
+  <meta name="robots" content="index, follow" />
+  <title>Onboarding · Quanthreum</title>
+  <link rel="canonical" href="https://quanthreum.com/onboarding" />
+  <link rel="alternate" type="text/markdown" href="/onboarding.md" />
+  <meta property="og:site_name" content="Quanthreum" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Onboarding · Quanthreum" />
+  <meta property="og:description" content="Quanthreum onboarding page with verified BEP-20 USDT deposit address, QR code, and Acknowledgment Transaction ID submission." />
+  <meta property="og:url" content="https://quanthreum.com/onboarding" />
+  <link rel="icon" href="./favicon.png" type="image/png" />
+  <link rel="stylesheet" href="./tokens.css?v=9" />
+  <link rel="stylesheet" href="./base.css" />
+  <link rel="stylesheet" href="./styles.css?v=10" />
+</head>
+<body data-page="onboarding" data-overview="0" data-voice="off">
+  <a class="visually-hidden skip-link" href="#onboarding-content">Skip to onboarding</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="/">
+        <span class="brand-emblem">
+          <img class="brand-logo" src="./logo.png" alt="Quanthreum emblem" width="54" height="54" />
+        </span>
+        <span class="brand-copy">
+          <span class="brand-wordmark">Quanthreum</span>
+          <span class="brand-sub">Onboarding</span>
+        </span>
+      </a>
+      <nav class="header-nav" aria-label="Quanthreum pages">
+        <a class="nav-link" href="/">Overview</a>
+        <a class="nav-link" href="/start">Get Started</a>
+        <a class="nav-link" href="/compare">Compare</a>
+        <a class="nav-link" href="/future-whitepaper">Roadmap</a>
+        <a class="nav-link" href="/whitepaper">Whitepaper</a>
+        <a class="nav-link" href="/contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="workspace-shell" id="onboarding-content">
+    <section class="glass-panel glass-panel--sheet">
+      <h1 class="panel-title">Quanthreum Onboarding</h1>
+      <p class="panel-body">Send USDT on BEP-20, then submit your Transaction ID.</p>
+
+      <div class="onboard-tabs" role="tablist" aria-label="Onboarding steps">
+        <button class="onboard-tab" type="button" role="tab" id="tab-deposit" aria-selected="true" aria-controls="panel-deposit">
+          USDT Deposit &amp; QR
+        </button>
+        <button class="onboard-tab" type="button" role="tab" id="tab-ack" aria-selected="false" aria-controls="panel-ack">
+          Acknowledgment Transaction ID
+        </button>
+      </div>
+    </section>
+
+    <div class="workspace-grid">
+      <article class="glass-panel glass-panel--wide" role="tabpanel" id="panel-deposit" aria-labelledby="tab-deposit">
+        <h2 class="panel-title">BEP-20 USDT Deposit Address</h2>
+        <p class="panel-body">
+          Network: <strong>BEP-20 (BNB Smart Chain)</strong>. Send <strong>USDT on BEP-20 only</strong>; transfers sent on other networks may be unrecoverable.
+        </p>
+
+        <div class="onboard-qr-frame">
+          <div class="onboard-qr-img" id="onboard-qr-box" aria-label="QR code for Quanthreum BEP-20 USDT address 0x0132503108e802c51d0a63c864f1469ae4eb07d5"></div>
+        </div>
+
+        <code class="onboard-address-box" id="onboard-usdt-address">0x0132503108e802c51d0a63c864f1469ae4eb07d5</code>
+
+        <div class="btn-group">
+          <button class="btn btn-primary" type="button" id="onboard-copy-addr">Copy Address</button>
+          <button class="btn" type="button" id="onboard-go-ack">Proceed to Acknowledgment</button>
+        </div>
+
+        <p class="colophon-note" id="onboard-copy-note" aria-live="polite"></p>
+      </article>
+
+      <article class="glass-panel glass-panel--wide" role="tabpanel" id="panel-ack" aria-labelledby="tab-ack" hidden>
+        <h2 class="panel-title">Acknowledgment Transaction ID</h2>
+        <p class="panel-body">
+          Enter your BEP-20 transaction hash after sending USDT to generate your acknowledgment receipt and send it to <a class="text-accent" href="mailto:support@quanthreum.com">support@quanthreum.com</a>.
+        </p>
+
+        <form id="onboard-ack-form" novalidate>
+          <div class="onboard-field">
+            <label class="onboard-label" for="ack-txid">Transaction ID (BEP-20 Hash)</label>
+            <input class="onboard-input" id="ack-txid" name="txid" type="text" placeholder="0x…" autocomplete="off" spellcheck="false" required />
+          </div>
+
+          <div class="onboard-field">
+            <label class="onboard-label" for="ack-email">Contact Email (optional)</label>
+            <input class="onboard-input" id="ack-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" />
+          </div>
+
+          <label class="onboard-check" for="ack-confirm">
+            <input id="ack-confirm" type="checkbox" required />
+            <span>I acknowledge that I sent USDT on <strong>BEP-20 (BNB Smart Chain)</strong> to <code>0x0132503108e802c51d0a63c864f1469ae4eb07d5</code> and agree to the <a class="text-accent" href="/terms">Terms of Use</a>.</span>
+          </label>
+
+          <div class="btn-group">
+            <button class="btn btn-primary" type="submit">Submit Acknowledgment</button>
+            <button class="btn" type="button" id="onboard-back-deposit">Back to QR Code</button>
+          </div>
+          <p class="onboard-error" id="onboard-error" role="alert" hidden></p>
+        </form>
+
+        <div class="onboard-receipt" id="onboard-receipt" hidden>
+          <h3 class="panel-title">Acknowledgment Ready</h3>
+          <p class="panel-body">Your transaction receipt has been prepared below:</p>
+          <code id="onboard-receipt-text"></code>
+          <div class="btn-group">
+            <a class="btn btn-primary" id="onboard-mailto-btn" href="mailto:support@quanthreum.com">Send via Email</a>
+            <button class="btn" type="button" id="onboard-copy-receipt">Copy Receipt</button>
+          </div>
+          <p class="colophon-note" id="onboard-receipt-note" aria-live="polite"></p>
+        </div>
+      </article>
+    </div>
+
+    <section class="glass-panel glass-panel--sheet">
+      <p class="colophon-note">
+        Support: <a class="text-accent" href="mailto:support@quanthreum.com">support@quanthreum.com</a>,
+        <a class="text-accent" href="https://github.com/quanthreum/Website" target="_blank" rel="noopener noreferrer">GitHub</a>.<br />
+        Legal: <a class="text-accent" href="/privacy">Privacy</a>,
+        <a class="text-accent" href="/terms">Terms</a>.
+      </p>
+    </section>
+  </main>
+
+  <script src="./vendor/qrcode.min.js" defer></script>
+  <script src="./onboarding.js?v=1" defer></script>
+</body>
+</html>

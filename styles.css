@@ -2140,3 +2140,96 @@ body[data-page="compare"] .aeo-card {
     padding: var(--space-xs) var(--space-sm);
   }
 }
+
+.onboard-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+.onboard-tab {
+  cursor: pointer;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  background: transparent;
+  color: var(--color-ink);
+  border: 1px solid var(--color-glass-border);
+}
+.onboard-tab[aria-selected="true"] {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  border-color: var(--color-accent);
+}
+.onboard-qr-frame {
+  display: inline-flex;
+  padding: var(--space-md);
+  background: var(--color-orb-ink);
+  border-radius: 16px;
+  border: 1px solid var(--color-accent);
+  margin: var(--space-md) 0;
+}
+.onboard-qr-img {
+  display: block;
+  width: 240px;
+  height: 240px;
+  max-width: 100%;
+}
+.onboard-address-box {
+  display: block;
+  padding: var(--space-md);
+  border-radius: 12px;
+  background: var(--color-glass-strong);
+  border: 1px solid var(--color-glass-border);
+  word-break: break-all;
+  font-size: var(--text-sm);
+  margin: var(--space-sm) 0 var(--space-md);
+}
+.onboard-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+.onboard-label {
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+.onboard-input {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: 10px;
+  border: 1px solid var(--color-glass-border);
+  background: var(--color-glass-strong);
+  color: var(--color-ink);
+  font: inherit;
+}
+.onboard-check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0 var(--space-lg);
+  font-size: var(--text-sm);
+}
+.onboard-check input {
+  margin-top: var(--space-2xs);
+  accent-color: var(--color-accent);
+}
+.onboard-receipt {
+  margin-top: var(--space-lg);
+  padding: var(--space-md);
+  border-radius: 12px;
+  border: 1px solid var(--color-success);
+  background: var(--color-glass-strong);
+}
+.onboard-receipt code {
+  display: block;
+  word-break: break-all;
+  margin: var(--space-xs) 0 var(--space-md);
+}
+.onboard-error {
+  color: var(--color-error);
+  font-size: var(--text-sm);
+  margin-top: var(--space-xs);
+}
