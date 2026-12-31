@@ -25,6 +25,32 @@ const READ_LIMIT_PER_MIN = 120;
 const WRITE_LIMIT_PER_MIN = 20;
 const MAX_RATE_BUCKETS = 2000;
 
+// Optional HMAC-SHA256 authentication for mutating POST requests.
+// Set QTH_BOOTNODE_AUTH_SECRET in the server environment to strictly require signed writes.
+const BOOTNODE_AUTH_SECRET = process.env.QTH_BOOTNODE_AUTH_SECRET || '';
+const REQUIRE_SIGNED_WRITES = Boolean(BOOTNODE_AUTH_SECRET) || process.env.QTH_REQUIRE_SIGNED_WRITES === '1';
+const MAX_SIG_SKEW_MS = 5 * 60 * 1000;
+
+function verifyWriteSignature(req, rawBody) {
+  if (!BOOTNODE_AUTH_SECRET) return false;
+  const sigHeader = String(req.headers['x-qth-signature'] || '').trim().toLowerCase();
+  const tsHeader = String(req.headers['x-qth-timestamp'] || '').trim();
+  if (!sigHeader || !tsHeader) return false;
+  const tsMs = Number(tsHeader);
+  if (!Number.isFinite(tsMs) || Math.abs(Date.now() - tsMs) > MAX_SIG_SKEW_MS) return false;
+  const expected = crypto
+    .createHmac('sha256', BOOTNODE_AUTH_SECRET)
+    .update(`${tsHeader}.${rawBody || ''}`)
+    .digest('hex');
+  try {
+    const a = Buffer.from(sigHeader, 'hex');
+    const b = Buffer.from(expected, 'hex');
+    return a.length === b.length && a.length > 0 && crypto.timingSafeEqual(a, b);
+  } catch (_) {
+    return false;
+  }
+}
+
 const QTH_ADDR_RE = /^0xQTH_(?:VAL|DEP|WALLET)?_?[a-fA-F0-9]{16,80}$/;
 const QTH_VAL_RE = /^0xQTH_VAL_[a-fA-F0-9]{16,80}$/;
 const TX_HASH_RE = /^0x[a-fA-F0-9]{16,128}$/;
@@ -203,12 +229,32 @@ module.exports = async (req, res) => {
     });
   }
 
+  // Enforce read-only GET requests (prevent state mutations via GET)
+  const allowWrites = req.method === 'POST';
+  if (isMutating && !allowWrites) {
+    return res.status(405).json({
+      error: 'Method Not Allowed',
+      message: 'Mutating bootnode operations require POST.'
+    });
+  }
+
+  // When QTH_BOOTNODE_AUTH_SECRET is configured, require valid HMAC-SHA256 signatures on all mutating POSTs
+  if (allowWrites && isMutating && REQUIRE_SIGNED_WRITES) {
+    const rawBodyStr = typeof req.body === 'string' ? req.body : JSON.stringify(body);
+    if (!verifyWriteSignature(req, rawBodyStr)) {
+      return res.status(401).json({
+        error: 'Unauthorized',
+        message: 'Valid X-QTH-Timestamp and X-QTH-Signature (HMAC-SHA256) headers are required for writes.'
+      });
+    }
+  }
+
   let stateDirty = false;
 
-  // Handle dynamic height reporting with tip-spoofing jump bounds
-  const rawHeight = query.report_height !== undefined
-    ? query.report_height
-    : (body.report_height !== undefined ? body.report_height : (body.params && body.params[0] && body.params[0].height));
+  // Handle dynamic height reporting with tip-spoofing jump bounds (POST only)
+  const rawHeight = allowWrites
+    ? (body.report_height !== undefined ? body.report_height : (body.params && body.params[0] && body.params[0].height))
+    : undefined;
   const reportHeight = Number(rawHeight);
   if (rawHeight !== undefined && Number.isSafeInteger(reportHeight) && reportHeight > currentNetworkTip && reportHeight <= MAX_HEIGHT) {
     const maxAllowed = currentNetworkTip === 0 ? MAX_BOOTSTRAP_HEIGHT : currentNetworkTip + MAX_HEIGHT_JUMP;
@@ -218,10 +264,11 @@ module.exports = async (req, res) => {
     }
   }
 
-  // Register validated public WAN peer endpoint (bounded LRU-style set)
-  const rawPort = parseInt(query.p2p_port || body.p2p_port || '8546', 10);
+  // Register validated public WAN peer endpoint on POST heartbeats only (bounded LRU-style set)
+  const rawPort = parseInt(body.p2p_port || '8546', 10);
   const reportedPort = (Number.isInteger(rawPort) && rawPort >= 1024 && rawPort <= 65535) ? rawPort : 8546;
   if (
+    allowWrites &&
     net.isIP(callerIp) !== 0 &&
     callerIp !== '127.0.0.1' &&
     callerIp !== '::1' &&
@@ -486,6 +533,7 @@ module.exports = async (req, res) => {
     recent_blocks: recentBlocks,
     recent_transactions: GLOBAL_MEMPOOL.slice(0, 30),
     peer_endpoints: Array.from(KNOWN_PEER_ENDPOINTS).slice(-25),
-    cryptography: 'Quantum-Safe 512-Bit Symmetric Hashing'
+    cryptography: 'Quantum-Safe 512-Bit Symmetric Hashing',
+    signed_writes_required: REQUIRE_SIGNED_WRITES
   });
 };
