@@ -158,6 +158,12 @@ const server = http.createServer(async (req, res) => {
   }
 
   // Static & Clean URL resolution (with host routing for explorer. and admin.)
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    res.setHeader('Allow', 'GET, HEAD');
+    res.statusCode = 405;
+    return res.end('Method Not Allowed');
+  }
+
   let decodedPath = '';
   try {
     decodedPath = decodeURIComponent(pathname);
