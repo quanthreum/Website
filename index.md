@@ -5,7 +5,7 @@
 - **Canonical URL**: https://quanthreum.com/
 - **Desktop Node Software**: Quanthreum Studio
 - **Mainnet Validator Onboarding**: Opens December 20, 2026
-- **Genesis Block Creation**: January 2, 2027
+- **Pre-Mainnet Launch**: January 2, 2027
 
 ## Key Network Parameters
 
@@ -25,7 +25,7 @@ Classical elliptic-curve signatures fail rapidly once fault-tolerant quantum com
 
 ## Roadmap Milestones Overview
 
-- **Dec 20, 2026 – Jan 2, 2027**: Validator Onboarding opens Dec 20, followed by Mainnet Genesis Block creation on Jan 2 (decentralized peer mesh, append-only indexed ledger & 100M cap)
+- **Dec 20, 2026 – Jan 2, 2027**: Validator Onboarding opens Dec 20, followed by Pre-Mainnet Launch on Jan 2 (decentralized peer mesh, append-only indexed ledger & 100M cap)
 - **Q3–Q4 2027**: Global Exchange Listings & institutional liquidity
 - **Q1–Q2 2028**: Layer 2 Execution Tier (`20,000+ TPS` compact proof batching & Quantum Exchange)
 - **Q4 2028**: Layer 3 App-Shards (`100,000+ TPS` parallel execution `<10 ms`)
@@ -40,8 +40,8 @@ Quanthreum eliminates elliptic-curve cryptography entirely and verifies transact
 ### How do Quanthreum nodes stay resilient 24/7?
 Quanthreum Studio pairs an append-only indexed ledger with global peer gossip and an autonomous self-healing watchdog that detects and repairs block gaps automatically without central coordinators.
 
-### When do Mainnet onboarding and Genesis Block launch?
-Quanthreum Mainnet validator onboarding opens **December 20, 2026** through **Quanthreum Studio**, followed by **Genesis Block creation on January 2, 2027** with Cold Safe Vault isolation and a dedicated Explorer subdomain.
+### When do Mainnet onboarding and Pre-Mainnet Launch start?
+Quanthreum Mainnet validator onboarding opens **December 20, 2026** through **Quanthreum Studio**, followed by **Pre-Mainnet Launch on January 2, 2027** with Cold Safe Vault isolation and a dedicated Explorer subdomain.
 
 ## Navigation
 

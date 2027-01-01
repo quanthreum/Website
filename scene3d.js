@@ -337,14 +337,14 @@
       formatCountdown(onboardingStartUtc, 'cd-');
     } else if (nowMs < genesisBlockUtc) {
       if (phaseLabelEl) phaseLabelEl.textContent = 'Station 05 · Mainnet Validator Onboarding Live';
-      if (phaseTitleEl) phaseTitleEl.textContent = phaseTitleEl.getAttribute('data-mid-title') || 'Genesis Block: Jan 2, 2027';
+      if (phaseTitleEl) phaseTitleEl.textContent = phaseTitleEl.getAttribute('data-mid-title') || 'Pre-Mainnet Launch: Jan 2, 2027';
       if (phaseBodyEl) phaseBodyEl.textContent = phaseBodyEl.getAttribute('data-mid-body') || phaseBodyEl.textContent;
-      if (timerEl) timerEl.setAttribute('aria-label', 'Mainnet Genesis block creation countdown');
+      if (timerEl) timerEl.setAttribute('aria-label', 'Pre-Mainnet Launch countdown');
       formatCountdown(genesisBlockUtc, 'cd-');
     } else {
       if (phaseLabelEl) phaseLabelEl.textContent = 'Station 05 · Pre-Mainnet Launch';
       if (phaseTitleEl) phaseTitleEl.textContent = phaseTitleEl.getAttribute('data-post-title') || 'Pre-Mainnet Launch · Live';
-      if (phaseBodyEl) phaseBodyEl.textContent = phaseBodyEl.getAttribute('data-post-body') || 'Genesis countdown complete. Pre-Mainnet Launch is active now.';
+      if (phaseBodyEl) phaseBodyEl.textContent = phaseBodyEl.getAttribute('data-post-body') || 'Pre-Mainnet Launch is active now.';
       if (timerEl) timerEl.setAttribute('aria-label', 'Pre-Mainnet Launch active');
       formatCountdown(genesisBlockUtc, 'cd-');
     }

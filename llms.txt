@@ -1,5 +1,5 @@
 # Quanthreum
-> Quanthreum is a quantum-resistant decentralized Layer 1 network powered by parallel peer mesh ordering, autonomous self-healing nodes, and Cold Safe Vault custody, opening validator onboarding December 20, 2026 toward January 2, 2027 Genesis Block creation.
+> Quanthreum is a quantum-resistant decentralized Layer 1 network powered by parallel peer mesh ordering, autonomous self-healing nodes, and Cold Safe Vault custody, opening validator onboarding December 20, 2026 toward January 2, 2027 Pre-Mainnet Launch.
 
 Quanthreum eliminates vulnerable elliptic-curve cryptography (`secp256k1` and `Ed25519`) across wallets, transactions, and validator nodes using pure symmetric 512-bit hash primitives, encrypted peer-to-peer channels, compact proof folding, append-only indexed ledger persistence, and offline Cold Safe Vault custody via Quanthreum Studio. Official support operates at support@quanthreum.com alongside GitHub (https://github.com/quanthreum/Website), X (@quanthreum), and Telegram (https://t.me/quanthreum).
 

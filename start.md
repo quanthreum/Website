@@ -1,6 +1,6 @@
 # Get Started with Quanthreum Studio
 
-> Launch a Quanthreum node locally via Quanthreum Studio on Windows, macOS, or Linux for Mainnet validator onboarding on December 20, 2026 and Genesis Block creation on January 2, 2027.
+> Launch a Quanthreum node locally via Quanthreum Studio on Windows, macOS, or Linux for Mainnet validator onboarding on December 20, 2026 and Pre-Mainnet Launch on January 2, 2027.
 
 - **Canonical URL**: https://quanthreum.com/start
 
@@ -19,7 +19,7 @@ Vault keys and transaction signing run locally inside Quanthreum Studio using OS
 | Minimum Bond | `10,000 Quanthreum` |
 | Daily Reward Ceiling | Up to `130.00 Quanthreum/day` (`+0.004514` per block) |
 | Storage Architecture | Append-only indexed ledger (`O(1)` writes & catch-up sync) |
-| Recommended Hardware | `4` AVX2/Neon CPU cores, `8 GB` RAM, `100 GB` NVMe SSD |
+| Recommended Hardware | `4` AVX2/Neon CPU cores, `8 GB` RAM, `1.7 TB` NVMe SSD (5-year runtime) |
 | Network Port & Path | Encrypted peer mesh on port `8545`, default datadir `~/.quanthreum/` |
 
 ## Setup Sequence

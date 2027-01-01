@@ -8,7 +8,7 @@
 - **Official Public Repository**: GitHub (https://github.com/quanthreum/Website)
 - **Official Social Media**: X (https://x.com/quanthreum), Telegram (https://t.me/quanthreum)
 - **Core Software**: Quanthreum Core Engine & Quanthreum Studio (Windows, macOS, Linux)
-- **Mainnet Schedule**: Validator onboarding opens December 20, 2026; Genesis Block creation on January 2, 2027
+- **Mainnet Schedule**: Validator onboarding opens December 20, 2026; Pre-Mainnet Launch on January 2, 2027
 
 Quanthreum is a quantum-resistant decentralized Layer 1 network. Rather than relying on classical elliptic curves (`secp256k1` / `Ed25519`) vulnerable to quantum period-finding attacks at `2,048` to `4,096` logical qubits, Quanthreum enforces `512`-bit symmetric seed entropy yielding `256`-bit quantum-resistant security without fragile curve or brittle structured lattice assumptions in core verification.
 
@@ -24,7 +24,7 @@ Quanthreum is a quantum-resistant decentralized Layer 1 network. Rather than rel
 
 ## 3. Quanthreum Studio & Validator Economics
 - **Key Isolation**: Signing keys execute locally in **Quanthreum Studio** using OS-backed vault encryption and offline **Cold Safe Vault** isolation separated from active node attestation. The block explorer runs separately on its dedicated subdomain.
-- **Node Hardware Minimums**: `4` CPU cores (AVX2/Neon), `8 GB` RAM, `100 GB` NVMe storage, encrypted peer mesh on port `8545`, default data directory `~/.quanthreum/`.
+- **Node Hardware Minimums**: `4` CPU cores (AVX2/Neon), `8 GB` RAM, `1.7 TB` NVMe storage (5-year runtime), encrypted peer mesh on port `8545`, default data directory `~/.quanthreum/`.
 - **Validator Grant & Rewards**: `10,000 Quanthreum` minimum bond, `+0.004514 Quanthreum` per-block base reward (`8.5%` to `12.0%` baseline APR), capped at **up to `130.00 Quanthreum/day`** with automated `7`-day settlement sweeps.
 
 ## 4. Tokenomics (`S(t) = S_genesis + Sum Mint - Sum Burn`)
@@ -33,7 +33,7 @@ Quanthreum is a quantum-resistant decentralized Layer 1 network. Rather than rel
 - **Genesis Allocation**: `40%` Institutional Reserve (`40M`), `30%` Validator Pool (`30M`), `20%` Ecosystem Grants (`20M`), `10%` Genesis Onboarding (`10M`)
 
 ## 5. Strategic Roadmap (Q4 2026 – 2030+)
-1. **Dec 20, 2026 – Jan 2, 2027 — Validator Onboarding & Mainnet Genesis**: Validator onboarding opens December 20, 2026 via Quanthreum Studio ahead of Genesis Block creation on January 2, 2027.
+1. **Dec 20, 2026 – Jan 2, 2027 — Validator Onboarding & Pre-Mainnet Launch**: Validator onboarding opens December 20, 2026 via Quanthreum Studio ahead of Pre-Mainnet Launch on January 2, 2027.
 2. **Q3–Q4 2027 — Global Exchange Listings & Liquidity**: Tier-1 CEX and DEX markets (`Quanthreum / USDT`, `Quanthreum / USDC`, `Quanthreum / BTC`) and `24`-month syndicate vesting.
 3. **Q1–Q2 2028 — Layer 2 Rollups & Quantum Exchange**: `20,000+ TPS` compact proof rollups, zero-MEV Quantum Exchange, and encrypted peer relays.
 4. **Q4 2028 — Layer 3 App-Chains & Use-Case Integration**: `100,000+ TPS` app-shards, enterprise hardware custody APIs, merchant POS, and tokenized asset suites.

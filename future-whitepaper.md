@@ -8,7 +8,7 @@
 
 | Phase | Target Window | Core Deliverables | Performance / Liquidity Target |
 |---|---|---|---|
-| 01 · Onboarding & Genesis | Dec 20, 2026 · Jan 2, 2027 | Validator onboarding opens Dec 20; Genesis Block creates Jan 2 via **Quanthreum Studio** | `~1,000 TPS`, `3s` cadence, up to `130 Quanthreum/day` cap |
+| 01 · Onboarding & Pre-Mainnet | Dec 20, 2026 · Jan 2, 2027 | Validator onboarding opens Dec 20; Pre-Mainnet Launch starts Jan 2 via **Quanthreum Studio** | `~1,000 TPS`, `3s` cadence, up to `130 Quanthreum/day` cap |
 | 02 · Exchange Listings | Q3–Q4 2027 | Tier-1 CEX/DEX markets paired with USDT, USDC, and Bitcoin | `24`-month syndicate vesting |
 | 03 · Layer 2 Rollups | Q1–Q2 2028 | Compact proof batching, zero-MEV Quantum Exchange, encrypted peer relays | `20,000+ TPS`, `<500 ms` soft finality |
 | 04 · Layer 3 & Use Cases | Q4 2028 | High-speed L3 execution shards, hardware custody APIs, POS & asset suites | `100,000+ TPS`, `<10 ms` execution |
@@ -18,7 +18,7 @@
 ## Milestone Details
 
 ### Q4 2026 – Jan 2, 2027: Validator Onboarding & Mainnet Genesis
-Opens Mainnet validator onboarding on **December 20, 2026** via **Quanthreum Studio** across Windows, macOS, and Linux, transitioning directly into **Genesis Block creation on January 2, 2027** capped at `100M Quanthreum` with `100%` protocol base-fee burning and self-healing node catch-up.
+Opens Mainnet validator onboarding on **December 20, 2026** via **Quanthreum Studio** across Windows, macOS, and Linux, transitioning directly into **Pre-Mainnet Launch on January 2, 2027** capped at `100M Quanthreum` with `100%` protocol base-fee burning and self-healing node catch-up.
 
 ### Q3–Q4 2027: Global Exchange Listings & Liquidity
 Expands global **Quanthreum** liquidity with Tier-1 spot and derivative pairs, regulated market-making desks, and locked `24`-month venture syndicate schedules.

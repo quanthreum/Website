@@ -208,24 +208,24 @@
       },
       {
         audioFile: './audio/overview-05.mp3',
-        segment: 'Overview 05 · Onboarding & Genesis Schedule',
-        info: 'Validator onboarding opens December 20, 2026; Genesis Block creates January 2, 2027.',
+        segment: 'Overview 05 · Onboarding & Pre-Mainnet Schedule',
+        info: 'Validator onboarding opens December 20, 2026; Pre-Mainnet Launch starts January 2, 2027.',
         feature: 'Direct links to Quanthreum Studio onboarding, Roadmap, and Whitepaper.',
         clauses: [
-          'Section five: Mainnet onboarding and Genesis schedule.',
-          'Mainnet validator onboarding opens December twentieth, twenty twenty-six inside Quanthreum Studio, followed by Genesis Block creation on January second, twenty twenty-seven.'
+          'Section five: Mainnet onboarding and Pre-Mainnet Launch schedule.',
+          'Mainnet validator onboarding opens December twentieth, twenty twenty-six inside Quanthreum Studio, followed by Pre-Mainnet Launch on January second, twenty twenty-seven.'
         ]
       }
     ],
     roadmap: [
       {
         audioFile: './audio/roadmap-01.mp3',
-        segment: 'Roadmap 01 · Mainnet Onboarding & Genesis',
-        info: 'Validator onboarding opens December 20, 2026; Genesis Block launches January 2, 2027.',
+        segment: 'Roadmap 01 · Mainnet Onboarding & Pre-Mainnet Launch',
+        info: 'Validator onboarding opens December 20, 2026; Pre-Mainnet Launch starts January 2, 2027.',
         feature: 'Parallel peer mesh ordering (~1,000 TPS) paired with Quanthreum Studio.',
         clauses: [
           'First on the roadmap is Mainnet Validator Onboarding opening December twentieth, twenty twenty-six.',
-          'Following validator onboarding, Quanthreum Genesis Block creation launches January second, twenty twenty-seven with base-fee burning and append-only ledger stability.'
+          'Following validator onboarding, Quanthreum Pre-Mainnet Launch starts January second, twenty twenty-seven with base-fee burning and append-only ledger stability.'
         ]
       },
       {
@@ -436,7 +436,7 @@
     } else if (voiceState.castMode === 'female') {
       src = entry.audioFile.replace('./audio/', './audio/female/');
     }
-    return src + '?v=9';
+    return src + '?v=10';
   }
 
   function preloadAudio(src) {
