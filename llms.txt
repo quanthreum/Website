@@ -6,9 +6,9 @@ Quanthreum eliminates vulnerable elliptic-curve cryptography (`secp256k1` and `E
 ## Core Documentation
 
 - [Overview & Post-Quantum Architecture](https://quanthreum.com/index.md): Layer 1 decentralized mesh summary, quantum threat simulation vs legacy curves, sub-millisecond hash verification, L1-L3 scaling tiers, and Genesis parameters.
-- [Get Started & Quanthreum Studio](https://quanthreum.com/start.md): Node onboarding commands for Windows, macOS, and Linux, hardware requirements, validator economics, self-healing catch-up sync, and Dec 20 onboarding / Jan 2 Genesis schedule.
+- [Get Started & Quanthreum Studio](https://quanthreum.com/start.md): Node onboarding commands for Windows, macOS, and Linux, hardware requirements, validator economics, self-healing catch-up sync, and Dec 20 onboarding / Jan 2 Pre-Mainnet Launch schedule.
 - [Quanthreum vs Market Quantum Chains](https://quanthreum.com/compare.md): Comparison contrasting legacy chains against Quanthreum's decentralized peer mesh, append-only ledger, self-healing node recovery, encrypted P2P transport, and Cold Safe Vaults.
-- [Strategic Roadmap 2026-2030+](https://quanthreum.com/future-whitepaper.md): Phased execution timeline covering Q4 2026 Mainnet Genesis, Q3-Q4 2027 exchange listings, Q1-Q2 2028 Layer 2 rollups, Q4 2028 Layer 3 shards, 2029 bridges, and 2030 readiness.
+- [Strategic Roadmap 2026-2030+](https://quanthreum.com/future-whitepaper.md): Phased execution timeline covering Q4 2026 Pre-Mainnet Launch, Q3-Q4 2027 exchange listings, Q1-Q2 2028 Layer 2 rollups, Q4 2028 Layer 3 shards, 2029 bridges, and 2030 readiness.
 - [Quanthreum Whitepaper](https://quanthreum.com/whitepaper.md): Formal specification of pure symmetric hashing, modular security agility, compact proof folding, parallel DAG peer mesh ordering, self-healing nodes, Cold Safe Vault custody, and 100M tokenomics.
 - [Contact Support & Official Channels](https://quanthreum.com/contact.md): Official email support@quanthreum.com, X (@quanthreum), Telegram community channel, and verified authority and security signals.
 

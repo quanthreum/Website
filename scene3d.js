@@ -46,7 +46,7 @@
 
   var stationNames = sceneMode === 'roadmap'
     ? [
-      'Q4 2026 · Mainnet Genesis',
+      'Q4 2026 · Pre-Mainnet Launch',
       'Q3-Q4 2027 · Exchange Listings',
       'Q1-Q2 2028 · Layer 2 Rollups',
       'Q4 2028 · Layer 3 App-Shards',
@@ -67,7 +67,7 @@
         '02 · Quantum Threat Simulator',
         '03 · Hash Signature Engine',
         '04 · Execution Tiers & Vaults',
-        '05 · Roadmap & Genesis'
+        '05 · Roadmap & Pre-Mainnet'
       ];
 
   // Deterministic 256-bit offline sponge fallback
@@ -1117,7 +1117,7 @@
     var m0Group = new THREE.Group();
     m0Group.position.copy(epochPositions[0]);
     scene.add(m0Group);
-    var m0Medallion = buildLogoMedallion(1.42, 'Q4 2026 · Mainnet Genesis Emblem');
+    var m0Medallion = buildLogoMedallion(1.42, 'Q4 2026 · Pre-Mainnet Launch Emblem');
     m0Group.add(m0Medallion);
     var astrolabeRings = [];
     for (var ar = 0; ar < 3; ar++) {

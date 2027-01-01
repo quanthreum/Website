@@ -1,6 +1,6 @@
 # Strategic Roadmap 2026 to 2030+ · Quanthreum
 
-> Quanthreum phased execution plan from Q4 2026 Mainnet Genesis and Q3–Q4 2027 global exchange listings to Q1–Q2 2028 Layer 2 rollups, Q4 2028 Layer 3 app-chains, and the 2030 quantum readiness horizon.
+> Quanthreum phased execution plan from Q4 2026 Pre-Mainnet Launch and Q3–Q4 2027 global exchange listings to Q1–Q2 2028 Layer 2 rollups, Q4 2028 Layer 3 app-chains, and the 2030 quantum readiness horizon.
 
 - **Canonical URL**: https://quanthreum.com/future-whitepaper
 
@@ -17,7 +17,7 @@
 
 ## Milestone Details
 
-### Q4 2026 – Jan 2, 2027: Validator Onboarding & Mainnet Genesis
+### Q4 2026 – Jan 2, 2027: Validator Onboarding & Pre-Mainnet Launch
 Opens Mainnet validator onboarding on **December 20, 2026** via **Quanthreum Studio** across Windows, macOS, and Linux, transitioning directly into **Pre-Mainnet Launch on January 2, 2027** capped at `100M Quanthreum` with `100%` protocol base-fee burning and self-healing node catch-up.
 
 ### Q3–Q4 2027: Global Exchange Listings & Liquidity
